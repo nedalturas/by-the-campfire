@@ -25,8 +25,15 @@
     href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Outfit:wght@300;400;600&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/vars.css">
-  <link rel="stylesheet" href="/css/style.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+>
+<link rel="stylesheet" type="" href="../css/styling.css">
+<link rel="stylesheet" type="" href="../css/variables.css">
+
+  <!-- <link rel="stylesheet" href="/css/vars.css"> -->
+  <!-- <link rel="stylesheet" href="/css/style.css"> -->
   <link rel="stylesheet" href="/css/screens.css">
   <link rel="stylesheet" href="/css/nav_header.css">
   <link rel="stylesheet" href="/css/banner.css">
@@ -35,19 +42,13 @@
 </head>
 
 <body>
-  <div class="fire-particles" aria-hidden="true"></div>
-  <header class="site-header">
-    {% include "banner.njk" %}
-    <div class="container header-container">
-      <a href="/" class="logo">{{ site.name }}</a>
-      <nav class="site-nav">
-        <a href="/archive/">Archive</a>
-        <a href="/about/">About Us</a>
-      </nav>
-    </div>
-  </header>
+
+{% include "navbar.njk"%}
+
+
 
   <main class="container">
+
     {{ content | safe }}
   </main>
 
