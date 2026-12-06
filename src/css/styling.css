@@ -14,8 +14,101 @@ body {
   box-sizing: border-box;
 }
 
+.navbar {
+  top: 0;
+  position: sticky;
+}
+
 .navbar-brand {
   font-family: var(--font-heading);
   font-style: italic;
   font-size: 1.5em;
+}
+
+.hero {
+  /* TODO: not the final image yet, preferred non-ai generated */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(25, 21, 19, 0.95) 0%,
+      rgba(25, 21, 19, 0.78) 50%,
+      rgba(25, 21, 19, 0.2) 100%
+    ),
+    url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover
+      no-repeat #191513;
+}
+
+.hero .title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  color: #f5efe6;
+  max-width: 38rem;
+}
+
+.hero .subtitle {
+  font-family: var(--font-base);
+}
+
+.campfire-quote {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  padding: 0.2rem 0 0.2rem 1.25rem;
+  border-left: 2px solid #e65c00;
+}
+
+.campfire-quote__text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: #f5efe6;
+  margin: 0;
+}
+
+.campfire-quote__author {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  /* TODO: make this base on root as variables */
+  color: #e2d5c5;
+}
+
+.campfire-quote__author::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1px;
+
+  /* TODO: make this base on root as variables */
+  background-color: #ff9d5c;
+  flex-shrink: 0;
+}
+
+.campfire-quote__author cite {
+  font-style: normal;
+}
+
+/* TODO: move to screens.css */
+
+@media (max-width: 768px) {
+  .hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(25, 21, 19, 0.86) 0%,
+        rgba(25, 21, 19, 0.78) 100%
+      ),
+      url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover
+        no-repeat #191513;
+  }
+
+  .campfire-quote {
+    margin-top: 1.15rem;
+    padding: 0.15rem 0 0.15rem 1rem;
+  }
 }

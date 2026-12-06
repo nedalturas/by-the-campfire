@@ -43,9 +43,27 @@
 
 <body>
 
+
+{% include "banner.njk" %}
 {% include "navbar.njk"%}
 
+    {#
+  <header class="site-header">
+    {% include "banner.njk" %}
+    <div class="container header-container">
+      <a href="/" class="logo">{{ site.name }}</a>
+      <nav class="site-nav">
+        <a href="/archive/">Archive</a>
+        <a href="/about/">About Us</a>
+      </nav>
+    </div>
+  </header>
+#}
 
+{% if showHomeHeader %}
+
+{% include "../_includes/home_header.njk" %}
+{% endif %}
 
   <main class="container">
 
