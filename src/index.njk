@@ -4,9 +4,8 @@ title: Welcome to the Campfire
 showHomeHeader: true
 ---
 
+<!-- <div class="recent-posts-container"> 
 
-
-<div class="recent-posts-container">
     <h2 class="section-heading">Latest 3 Posts</h2>
     <div class="post-list-custom">
         {% set postslist = collections.posts %}
@@ -50,3 +49,23 @@ showHomeHeader: true
         <a class="read-more-link" href="/archive">Read More in the Archives</a>
     </div>
 </div>
+
+-->
+
+<h1 class="title">- Latest Post</h1>
+<div class="media">
+    <article class="media-content">
+       <div class="content">
+
+        {% set postslist = collections.posts %}
+        {% set count = 0 %}
+        {% for post in postslist | reverse %}
+
+        {% if count < 3 %}
+            <h3 class="title">Post title</h3>
+        {% endif %}
+
+       </div> 
+    </article>
+</div>
+    
