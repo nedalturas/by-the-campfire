@@ -3,75 +3,87 @@ layout: base.njk
 title: Archive
 ---
 
-<script >
-    document.addEventListener('DOMContentLoaded', () =>{
-    
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
         // Filter by Author logic
         const select = document.querySelector('select[name="author"]');
         const posts = document.querySelectorAll('.post-row');
 
-        select.addEventListener('change', ()=> {
+        select.addEventListener('change', () => {
             const selected = select.value;
             posts.forEach(post => {
-                const matched = !selected  || post.dataset.author === selected;
+                const matched = !selected || post.dataset.author === selected;
                 post.style.display = matched ? '' : 'none';
             })
         })
     })
 </script>
 
-<div class="hero hero-center" style="margin-bottom: 2rem;">
-    <h1 class="hero-title-main">The Archive</h1>
-    <div class="hero-quote-wrapper">
-        <p class="hero-quote">"All the stories we have told around the fire."</p>
+<section class="section mb-5" style="border: 1px solid pink">
+    <h1 class="title">The Archive</h1>
+    <div class="subtitle">
+        <p class="">"All the stories we have told around the fire."</p>
     </div>
+
     <h3>FIlter By Author</h3>
 
-    <select name="author" id="select_author_dropdown">
-        <option value="">All Authors</option>
-        {% set seen = [] %}
-        {% for post in collections.posts %}
-          {% if post.data.author and post.data.author not in seen %}
+    <div class="select is-normal">
+
+        <select name="author" id="select_author_dropdown">
+            <option value="">All Authors</option>
+            {% set seen = [] %}
+            {% for post in collections.posts %}
+            {% if post.data.author and post.data.author not in seen %}
             {% set seen = seen.concat([post.data.author]) %}
             <option value="{{ post.data.author }}">{{ post.data.author }}</option>
-          {% endif %}
-        {% endfor %}
-      </select>
-</div>
+            {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+</section>
 
-<div class="recent-posts-container">
-    <div class="post-list-custom">
+<div class="container">
+    <div class="post-list">
         {% set postslist = collections.posts %}
         {% for post in postslist | reverse %}
-            <article class="post-row" data-author="{{ post.data.author }}">
-                <div class="post-row-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </div>
-                <div class="post-row-content">
-                    <div class="post-row-date">{{ post.date | postDate }}</div>
-                    <a href="{{ post.url }}" class="post-row-title">{{ post.data.title }}</a>
+        <article class="media py-5 post-row" data-author="{{ post.data.author }}">
+            <figure class="media-left">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </figure>
+            <div class="media-content">
+                <div class="content">
+
+                    <p class="is-size-7 has-text-grey">{{ post.date | postDate }}</p>
+                    <br>
+                    <h3 class="title is-4 mb-2">
+                        <a href="{{ post.url }}" class="has-text-black post-title">{{ post.data.title }}</a>
+                    </h3>
 
                     {% if post.data.tags %}
-                        <div class="post-row-tags">
-                            {% for tag in post.data.tags %}
-                                {% if tag != "post" and tag != "posts" %}
-                                    <span class="post-tag-pill">{{ tag }}</span>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
+                    <div class="tags">
+                        {% for tag in post.data.tags %}
+                        {% if tag != "post" and tag != "posts" %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
                     {% endif %}
 
-                    <div class="post-row-excerpt">
+                    <div class="mt-2 post-description">
                         {{ post.data.description }}
                     </div>
-                    <div class="post-row-byline">
-                        <em>By {{ post.data.author }}</em>
+                    <div class="mt-4">
+                        <em>By: {{ post.data.author }}</em>
+
                     </div>
                 </div>
-            </article>
+            </div>
+        </article>
         {% endfor %}
     </div>
 </div>

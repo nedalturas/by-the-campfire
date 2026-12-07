@@ -3,3 +3,13 @@
     --font-base: 'Lato';
 }
 
+/* change the select component in archive page, selectauthor feature */
+.select select:focus,
+.select select.is-focused,
+.select select:active,
+.select select.is-active {
+  border-color: var(--bulma-input-border-color, #dbdbdb);
+  box-shadow: none;
+  outline: none;
+}
+

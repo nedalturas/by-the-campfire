@@ -9,13 +9,24 @@
   padding: 0;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 html,
 body {
   box-sizing: border-box;
 }
 
-.title{
-    font-family: var(--font-heading);
+.title {
+  font-family: var(--font-heading);
 }
 
 .navbar {
@@ -32,14 +43,11 @@ body {
 .hero {
   /* TODO: not the final image yet, preferred non-ai generated */
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(25, 21, 19, 0.95) 0%,
       rgba(25, 21, 19, 0.78) 50%,
-      rgba(25, 21, 19, 0.2) 100%
-    ),
-    url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover
-      no-repeat #191513;
+      rgba(25, 21, 19, 0.2) 100%),
+    url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover no-repeat #191513;
 }
 
 .hero .title {
@@ -97,31 +105,44 @@ body {
   font-style: normal;
 }
 
-.post-title:hover{
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+.post-title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.post-description{
-    font-family: var(--font-base);
+.post-description {
+  font-family: var(--font-base);
 }
 
-.footer-links a{
-    display: block;
+.footer-links a {
+  display: block;
+}
+
+/* archive page */
+
+.post-list {
+  line-height: 2.5rem;
 }
 
 /* TODO: move to screens.css */
+@media (min-width: 1024px) {
+  .post-list .post-description {
+    max-width: 85ch;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+    line-height: 1.5;
+  }
+}
 
 @media (max-width: 768px) {
   .hero {
     background:
-      linear-gradient(
-        180deg,
+      linear-gradient(180deg,
         rgba(25, 21, 19, 0.86) 0%,
-        rgba(25, 21, 19, 0.78) 100%
-      ),
-      url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover
-        no-repeat #191513;
+        rgba(25, 21, 19, 0.78) 100%),
+      url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover no-repeat #191513;
   }
 
   .campfire-quote {
