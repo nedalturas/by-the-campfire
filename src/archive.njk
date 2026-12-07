@@ -8,7 +8,7 @@ title: Archive
 
         // Filter by Author logic
         const select = document.querySelector('select[name="author"]');
-        const posts = document.querySelectorAll('.post-row');
+        const posts = document.querySelectorAll('article[data-author]');
 
         select.addEventListener('change', () => {
             const selected = select.value;
@@ -20,6 +20,8 @@ title: Archive
     })
 </script>
 
+
+<!-- TODO: change the header of this archive page -->
 <section class="hero is-dark is-small mb-6">
     <div class="hero-body">
         <div class="columns is-vcentered is-variable is-6">
@@ -51,47 +53,40 @@ title: Archive
     </div>
 </section>
 
-<div class="container">
-    <div class="post-list">
-        {% set postslist = collections.posts %}
-        {% for post in postslist | reverse %}
-        <article class="media py-5 post-row" data-author="{{ post.data.author }}">
-            <figure class="media-left">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </figure>
-            <div class="media-content">
-                <div class="content">
+{% set postslist = collections.posts %}
+<div class="columns is-centered">
+    <div class="column is-10-tablet is-9-desktop">
+{% for post in postslist | reverse %}
+<article class="py-5" data-author="{{ post.data.author }}">
+    <p class="is-size-7 has-text-grey-dark mb-2">
+        <time>{{ post.date | postDate }}</time>
+        {% if post.data.author %}
+        <span class="mx-2">|</span>By <strong>{{ post.data.author }}</strong>
+        {% endif %}
+    </p>
 
-                    <p class="is-size-7 has-text-grey">{{ post.date | postDate }}</p>
-                    <br>
-                    <h3 class="title is-4 mb-2">
-                        <a href="{{ post.url }}" class="has-text-black post-title">{{ post.data.title }}</a>
-                    </h3>
+    <h2 class="title is-4 mb-2">
+        <a href="{{ post.url }}" class="has-text-black is-underlined">{{ post.data.title }}</a>
+    </h2>
 
-                    {% if post.data.tags %}
-                    <div class="tags">
-                        {% for tag in post.data.tags %}
-                        {% if tag != "post" and tag != "posts" %}
-                        <span class="tag">{{ tag }}</span>
-                        {% endif %}
-                        {% endfor %}
-                    </div>
-                    {% endif %}
+    {% if post.data.description %}
+    <p class="mb-3">{{ post.data.description }}</p>
+    {% endif %}
 
-                    <div class="mt-2 post-description">
-                        {{ post.data.description }}
-                    </div>
-                    <div class="mt-4">
-                        <em>By: {{ post.data.author }}</em>
-
-                    </div>
-                </div>
-            </div>
-        </article>
+    {% if post.data.tags %}
+    <p class="is-size-7 has-text-grey-dark is-uppercase">
+        <span class="has-text-weight-semibold">Filed under:</span>
+        {% for tag in post.data.tags %}
+        {% if tag != "post" and tag != "posts" %}
+        <a href="/tags/{{ tag | slugify }}/" class="has-text-grey-dark is-underlined mr-2">{{ tag }}</a>
+        {% endif %}
         {% endfor %}
+    </p>
+    {% endif %}
+</article>
+{% if not loop.last %}
+<hr class="my-0">
+{% endif %}
+{% endfor %}
     </div>
 </div>
