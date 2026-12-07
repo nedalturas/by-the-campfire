@@ -97,6 +97,15 @@ body {
   font-style: normal;
 }
 
+.post-title:hover{
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.post-description{
+    font-family: var(--font-base);
+}
+
 /* TODO: move to screens.css */
 
 @media (max-width: 768px) {

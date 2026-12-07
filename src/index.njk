@@ -4,7 +4,7 @@ title: Welcome to the Campfire
 showHomeHeader: true
 ---
 
-<!-- <div class="recent-posts-container"> 
+ <div class="recent-posts-container"> 
 
     <h2 class="section-heading">Latest 3 Posts</h2>
     <div class="post-list-custom">
@@ -50,22 +50,52 @@ showHomeHeader: true
     </div>
 </div>
 
--->
+<h2 class="titlet is-size-3 mb-4">Latest Posts</h2>    
 
-<h1 class="title">- Latest Post</h1>
-<div class="media">
-    <article class="media-content">
-       <div class="content">
+{% set postlist = collections.posts %}
+{% set count = 0 %}
 
-        {% set postslist = collections.posts %}
-        {% set count = 0 %}
-        {% for post in postslist | reverse %}
+{% for post in postlist | reverse %}
 
-        {% if count < 3 %}
-            <h3 class="title">Post title</h3>
-        {% endif %}
+    {% if count < 3 %}
+        <article class="media">
+           <figure class="media-left">
+            <p class="image is-64x64">
+              <img src="https://bulma.io/assets/images/placeholders/128x128.png" />
+            </p>
+           </figure> 
+           <div class="media-content">
+               <div class="content">
 
-       </div> 
-    </article>
-</div>
+                <small class="mb-4">{{ post.date | postDate }}</small> 
+
+                <br />
+                <a href="{{ post.url }}" class="title is-4 post-title">{{ post.data.title }}</a>
+
+                {% if post.data.tags %}
+                    <div>
+                        {% for tag in post.data.tags %}
+                            {% if tag != "post" and tag != "posts" %}
+                                <span class="tag">{{ tag }}</span>
+                            
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                {% endif %}
+
+                <p class="mt-2 post-description">
+                    {{ post.data.description }}
+                </p>
+
+                <i>By {{ post.data.author }}</i>
+                
+               </div>
+            
+           </div>
+        </article>
+        {% set count  = count + 1 %}
     
+    {% endif %}
+{% endfor %}
+
