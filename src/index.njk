@@ -4,52 +4,6 @@ title: Welcome to the Campfire
 showHomeHeader: true
 ---
 
- <div class="recent-posts-container"> 
-
-    <h2 class="section-heading">Latest 3 Posts</h2>
-    <div class="post-list-custom">
-        {% set postslist = collections.posts %}
-        {% set count = 0 %}
-        {% for post in postslist | reverse %}
-        {% if count < 3 %} <article class="post-row">
-            <div class="post-row-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </div>
-            <div class="post-row-content">
-                <div class="post-row-date">{{ post.date | postDate }}</div>
-                <a href="{{ post.url }}" class="post-row-title">{{ post.data.title }}</a>
-
-                {% if post.data.tags %}
-                <div class="post-row-tags">
-                    {% for tag in post.data.tags %}
-                    {% if tag != "post" and tag != "posts" %}
-                    <span class="post-tag-pill">{{ tag }}</span>
-                    {% endif %}
-                    {% endfor %}
-                </div>
-                {% endif %}
-
-                <div class="post-row-excerpt">
-                    {{ post.data.description }}
-                </div>
-                <div class="post-row-byline">
-                    <em>By {{ post.data.author }}</em>
-                </div>
-            </div>
-            </article>
-            {% set count = count + 1 %}
-            {% endif %}
-            {% endfor %}
-    </div>
-    <div class="read-more-container">
-        <a class="read-more-link" href="/archive">Read More in the Archives</a>
-    </div>
-</div>
-
 <h2 class="titlet is-size-3 mb-4">Latest Posts</h2>    
 
 {% set postlist = collections.posts %}
@@ -62,6 +16,7 @@ showHomeHeader: true
            <figure class="media-left">
             <p class="image is-64x64">
 
+            <!-- TODO: replace this with whatever -->
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                     stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
