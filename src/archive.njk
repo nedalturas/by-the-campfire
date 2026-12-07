@@ -20,26 +20,34 @@ title: Archive
     })
 </script>
 
-<section class="section mb-5" style="border: 1px solid pink">
-    <h1 class="title">The Archive</h1>
-    <div class="subtitle">
-        <p class="">"All the stories we have told around the fire."</p>
-    </div>
+<section class="hero is-dark is-small mb-6">
+    <div class="hero-body">
+        <div class="columns is-vcentered is-variable is-6">
+            <div class="column">
+                <h1 class="title is-1 is-size-2-mobile has-text-white mb-3">The Archive</h1>
+                <p class="subtitle is-5 has-text-grey-lighter mb-0">All the stories we have told around the fire.</p>
+            </div>
 
-    <h3>FIlter By Author</h3>
-
-    <div class="select is-normal">
-
-        <select name="author" id="select_author_dropdown">
-            <option value="">All Authors</option>
-            {% set seen = [] %}
-            {% for post in collections.posts %}
-            {% if post.data.author and post.data.author not in seen %}
-            {% set seen = seen.concat([post.data.author]) %}
-            <option value="{{ post.data.author }}">{{ post.data.author }}</option>
-            {% endif %}
-            {% endfor %}
-        </select>
+            <div class="column is-4-desktop">
+                <div class="field">
+                    <label class="label has-text-warning" for="select_author_dropdown">Filter by author</label>
+                    <div class="control">
+                        <div class="select is-fullwidth">
+                            <select name="author" id="select_author_dropdown">
+                                <option value="">All Authors</option>
+                                {% set seen = [] %}
+                                {% for post in collections.posts %}
+                                {% if post.data.author and post.data.author not in seen %}
+                                {% set seen = seen.concat([post.data.author]) %}
+                                <option value="{{ post.data.author }}">{{ post.data.author }}</option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 

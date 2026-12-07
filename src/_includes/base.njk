@@ -25,12 +25,9 @@
     href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Outfit:wght@300;400;600&display=swap"
     rel="stylesheet">
 
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
->
-<link rel="stylesheet" type="" href="../css/styling.css">
-<link rel="stylesheet" type="" href="../css/variables.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" type="" href="/css/styling.css">
+  <link rel="stylesheet" type="" href="/css/variables.css">
 
   <!-- <link rel="stylesheet" href="/css/vars.css"> -->
   <!-- <link rel="stylesheet" href="/css/style.css"> -->
@@ -44,10 +41,10 @@
 <body>
 
 
-{% include "banner.njk" %}
-{% include "navbar.njk"%}
+  {% include "banner.njk" %}
+  {% include "navbar.njk"%}
 
-    {#
+  {#
   <header class="site-header">
     {% include "banner.njk" %}
     <div class="container header-container">
@@ -58,33 +55,33 @@
       </nav>
     </div>
   </header>
-#}
+  #}
 
-{% if showHomeHeader %}
+  {% if showHomeHeader %}
 
-{% include "../_includes/home_header.njk" %}
-{% endif %}
+  {% include "../_includes/home_header.njk" %}
+  {% endif %}
 
   <main class="section">
-      <div class="container">
-        {{ content | safe }}
-      </div>
+    <div class="container">
+      {{ content | safe }}
+    </div>
   </main>
 
   <footer class="footer py-5">
     <div class="container">
-        <div class="columns is-variable is-4">
-            
-          <div class="column is-narrow">
-            <p class="footer-copy">&copy; {% year %} By the Campfire</p>
-          </div>
+      <div class="columns is-variable is-4">
 
-          <div class="column is-narrow footer-links">
-            <a href="/docs/" target="_blank" class="footer-doc-link nav-item">Docs & Guidelines</a>
-            <a href="/announcements/" target="_blank" class="footer-doc-link">Announcements</a>
-            <a href="https://nedalturas.github.io/anti-claim/" target="_blank" class="footer-doc-link">Dev</a>
-      </div>
+        <div class="column is-narrow">
+          <p class="footer-copy">&copy; {% year %} By the Campfire</p>
         </div>
+
+        <div class="column is-narrow footer-links">
+          <a href="/docs/" target="_blank" class="footer-doc-link nav-item">Docs & Guidelines</a>
+          <a href="/announcements/" target="_blank" class="footer-doc-link">Announcements</a>
+          <a href="https://nedalturas.github.io/anti-claim/" target="_blank" class="footer-doc-link">Dev</a>
+        </div>
+      </div>
 
     </div>
   </footer>
