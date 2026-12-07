@@ -106,6 +106,10 @@ body {
     font-family: var(--font-base);
 }
 
+.footer-links a{
+    display: block;
+}
+
 /* TODO: move to screens.css */
 
 @media (max-width: 768px) {
