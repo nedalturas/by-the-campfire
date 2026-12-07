@@ -21,18 +21,17 @@ title: Archive
 </script>
 
 
-<!-- TODO: change the header of this archive page -->
-<section class="hero is-dark is-small mb-6">
-    <div class="hero-body">
-        <div class="columns is-vcentered is-variable is-6">
+<section class="columns is-centered mb-5">
+    <header class="column is-10-tablet is-9-desktop">
+        <div class="columns is-vcentered is-variable is-5">
             <div class="column">
-                <h1 class="title is-1 is-size-2-mobile has-text-white mb-3">The Archive</h1>
-                <p class="subtitle is-5 has-text-grey-lighter mb-0">All the stories we have told around the fire.</p>
+                <h1 class="title is-2 mb-2">The Archive</h1>
+                <p class="subtitle is-6 mb-0">All the stories we have told around the fire.</p>
             </div>
 
             <div class="column is-4-desktop">
                 <div class="field">
-                    <label class="label has-text-warning" for="select_author_dropdown">Filter by author</label>
+                    <label class="label is-size-7" for="select_author_dropdown">Filter by author</label>
                     <div class="control">
                         <div class="select is-fullwidth">
                             <select name="author" id="select_author_dropdown">
@@ -50,7 +49,8 @@ title: Archive
                 </div>
             </div>
         </div>
-    </div>
+        <hr class="my-5">
+    </header>
 </section>
 
 {% set postslist = collections.posts %}
