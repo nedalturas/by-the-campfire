@@ -4,58 +4,80 @@ title: Welcome to the Campfire
 showHomeHeader: true
 ---
 
-<h2 class="titlet is-size-3 mb-4">Latest Posts</h2>    
+<div class="columns is-variable is-6">
+    <div class="column is-7-tablet is-8-desktop">
+        
+    <h2 class="titlet is-size-3 mb-4">Latest Posts</h2>    
 
-{% set postlist = collections.posts %}
-{% set count = 0 %}
+    {% set postlist = collections.posts %}
+    {% set count = 0 %}
 
-{% for post in postlist | reverse %}
+    {% for post in postlist | reverse %}
 
-    {% if count < 3 %}
-        <article class="media">
-           <figure class="media-left">
-            <p class="image is-64x64">
+        {% if count < 3 %}
+            <article class="media">
+               <figure class="media-left">
+                <p class="image is-64x64">
 
-            <!-- TODO: replace this with whatever -->
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </p>
-           </figure> 
-           <div class="media-content">
-               <div class="content">
-
-                <small class="mb-4">{{ post.date | postDate }}</small> 
-
-                <br />
-                <a href="{{ post.url }}" class="title is-4 post-title">{{ post.data.title }}</a>
-
-                {% if post.data.tags %}
-                    <div>
-                        {% for tag in post.data.tags %}
-                            {% if tag != "post" and tag != "posts" %}
-                                <span class="tag">{{ tag }}</span>
-                            
-                            {% endif %}
-                        {% endfor %}
-                    </div>
-
-                {% endif %}
-
-                <p class="mt-2 post-description">
-                    {{ post.data.description }}
+                <!-- TODO: replace this with whatever -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </p>
+               </figure> 
+               <div class="media-content">
+                   <div class="content">
 
-                <i>By {{ post.data.author }}</i>
+                    <small class="mb-4">{{ post.date | postDate }}</small> 
+
+                    <br />
+                    <a href="{{ post.url }}" class="title is-4 post-title">{{ post.data.title }}</a>
+
+                    {% if post.data.tags %}
+                        <div>
+                            {% for tag in post.data.tags %}
+                                {% if tag != "post" and tag != "posts" %}
+                                    <span class="tag">{{ tag }}</span>
+                                
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                    {% endif %}
+
+                    <p class="mt-2 post-description">
+                        {{ post.data.description }}
+                    </p>
+
+                    <i>By {{ post.data.author }}</i>
+                    
+                   </div>
+
                 
                </div>
-            
-           </div>
-        </article>
-        {% set count  = count + 1 %}
-    
-    {% endif %}
-{% endfor %}
 
+            </article>
+            {% set count  = count + 1 %}
+        
+        {% endif %}
+
+    {% endfor %}
+
+    <!-- TODO: add a cta routing to the archives -->
+    </div>
+
+    <aside class="column is-5-tablet is-4-desktop">
+        
+        <div class="box">
+            <h5>Categories</h5>
+            {% for tag in collections.tagList %}
+            <a href="/tags/{{ tag | slugify }}/" class="tag">{{ tag }}</a>
+            {% endfor %}
+
+        </div>
+    </aside>
+
+    
+</div>
