@@ -51,7 +51,9 @@ showHomeHeader: true
                         {{ post.data.description }}
                     </p>
 
-                    <i>By {{ post.data.author }}</i>
+                    <p>
+                        By: <i>{{ post.data.author }}</i>
+                    </p>
                     
                    </div>
 
@@ -71,9 +73,9 @@ showHomeHeader: true
     <aside class="column is-5-tablet is-4-desktop">
         
         <div class="box">
-            <h5>Categories</h5>
+            <h5 class="mb-4">Categories</h5>
             {% for tag in collections.tagList %}
-            <a href="/tags/{{ tag | slugify }}/" class="tag">{{ tag }}</a>
+            <a href="/tags/{{ tag | slugify }}/" class="tag mb-2">{{ tag }}</a>
             {% endfor %}
 
         </div>
