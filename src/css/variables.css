@@ -1,6 +1,6 @@
 :root{
-    --font-heading: 'Fraunces'; 
-    --font-base: 'Lato';
+    --font-heading: 'Playfair Display'; 
+    --font-base: 'PT Sans', sans-serif;
 }
 
 /* change the select component in archive page, selectauthor feature */
