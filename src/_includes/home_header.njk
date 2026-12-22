@@ -1,22 +1,92 @@
-<section class="hero is-medium">
-    <div class="hero-body">
-        <div class="container">
-            <h1 class="title">
-                Gather 'round, someone has a story to tell!
-            </h1>
-            {% if quote and quote.q %}
-            <small class="has-text-white">Inspiration of the day</small>
-            <figure class="campfire-quote">
-                <blockquote class="campfire-quote__text">
-                    “{{ quote.q }}”
-                </blockquote>
-                {% if quote.a %}
-                <figcaption class="campfire-quote__author">
-                    <cite>{{ quote.a }}</cite>
-                </figcaption>
-                {% endif %}
-            </figure>
-            {% endif %}
+<!-- <section class="hero is-medium"> -->
+<!--     <div class="hero-body"> -->
+<!--         <div class="container"> -->
+<!--             <h1 class="title"> -->
+<!--                 Gather 'round, someone has a story to tell! -->
+<!--             </h1> -->
+<!--             {% if quote and quote.q %} -->
+<!--             <small class="has-text-white">Inspiration of the day</small> -->
+<!--             <figure class="campfire-quote"> -->
+<!--                 <blockquote class="campfire-quote__text"> -->
+<!--                     “{{ quote.q }}” -->
+<!--                 </blockquote> -->
+<!--                 {% if quote.a %} -->
+<!--                 <figcaption class="campfire-quote__author"> -->
+<!--                     <cite>{{ quote.a }}</cite> -->
+<!--                 </figcaption> -->
+<!--                 {% endif %} -->
+<!--             </figure> -->
+<!--             {% endif %} -->
+<!--         </div> -->
+<!--     </div> -->
+<!-- </section> -->
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A gathering place for words</p>
+        <h1 id="hero-title">Stories, shared<br>around the campfire.</h1>
+        <p class="hero-description">A cozy corner for timeless tales, modern musings,<br class="desktop-break"> and everything in between.</p>
+        <a class="explore-link" href="#stories">Explore stories <span aria-hidden="true">→</span></a>
+        <p class="theme-hint">Tap the campfire to change the atmosphere.</p>
+      </div>
+
+      <div class="camp-scene">
+        <div class="stars" aria-hidden="true">
+          <i class="star star-one">✦</i><i class="star star-two">·</i>
+          <i class="star star-three">✧</i><i class="star star-four">·</i>
         </div>
-    </div>
-</section>
+        <div class="moon" aria-hidden="true"></div>
+        <svg class="landscape" viewBox="0 0 760 390" role="img" aria-label="A quiet mountain clearing with pine trees and a campfire">
+          <g class="distant-mountains">
+            <path d="M18 286 145 158l54 57 128-137 122 137 63-58 122 129" />
+            <path d="m145 158 32 31 22-6 30 32m66-57 32-37 30 40 26-8 34 40m53-18 34-27 27 31" />
+          </g>
+          <g class="forest forest-left">
+            <path d="M66 310 101 183l35 127M82 252h38M88 226h26M94 202h14" />
+            <path d="M133 310 160 218l27 92M144 270h32M149 250h22" />
+            <path d="M205 310 229 230l24 80M215 276h28M219 257h20" />
+          </g>
+          <g class="forest forest-right">
+            <path d="M520 310 552 190l32 120M535 257h34M541 231h22M546 208h12" />
+            <path d="M600 310 634 170l34 140M615 257h38M621 228h26M627 201h14" />
+            <path d="M676 310 702 218l26 92M687 270h30M692 249h20" />
+          </g>
+          <path class="horizon" d="M20 315q105-20 205 0t205 0 205 0 105 0" />
+          <g class="clearing-details">
+            <path d="M84 330q18-12 34 0m-10-8 8-12m-3 20 15-8M645 330q16-10 29 0m-13-8 7-12" />
+            <path d="M264 328q15-8 29 0m-8-7 5-9m177 15q13-8 25 0" />
+          </g>
+          <g class="fire-ring">
+            <ellipse cx="380" cy="328" rx="93" ry="18" />
+            <path d="M295 326q-8-12 8-20l18 2 9 17m77 0 9-18 20-3 14 14-4 9m-113-1q0-17 18-19l15 7 2 12m35 0q-2-16 16-19l18 7 2 12" />
+          </g>
+        </svg>
+
+        <button class="fire-toggle" id="fireToggle" type="button"
+          aria-label="Light the campfire and switch to dark theme"
+          aria-pressed="false" title="Light the campfire">
+          <svg class="fire-art" viewBox="0 0 180 210" aria-hidden="true">
+            <g class="smoke smoke-one"><path pathLength="100" d="M79 111c-23-17 12-26-3-44-8-10-2-20 8-29" /></g>
+            <g class="smoke smoke-two"><path pathLength="100" d="M103 112c25-17-7-28 10-46 8-9 5-17 0-25" /></g>
+            <g class="flames">
+              <path class="flame flame-outer" d="M89 153C45 127 63 91 86 62c-2 25 11 28 13 43 14-18 14-34 12-48 31 34 31 68 12 88-9 8-20 11-34 8Z"/>
+              <path class="flame flame-mid" d="M91 151c-24-21-10-46 6-63 1 17 16 25 16 40 0 12-8 21-22 23Z"/>
+              <path class="flame flame-inner" d="M94 150c-10-12-4-25 5-35 0 10 9 15 8 23-1 7-5 11-13 12Z"/>
+            </g>
+            <g class="embers">
+              <circle class="ember ember-a" cx="48" cy="112" r="2.2"/><circle class="ember ember-b" cx="132" cy="94" r="1.8"/>
+              <circle class="ember ember-c" cx="61" cy="70" r="1.5"/><circle class="ember ember-d" cx="120" cy="54" r="2"/>
+            </g>
+            <g class="fire-logs">
+              <path d="m45 158 88-34 10 14-89 36z"/>
+              <path d="m53 132 87 41-8 15-87-41z"/>
+              <path class="log-detail" d="m55 158 76-29m-61 46 70-25"/>
+            </g>
+            <path class="ash" d="M36 181q54 14 108 0"/>
+            <g class="cooling-embers"><circle cx="77" cy="174" r="3"/><circle cx="99" cy="176" r="2"/><circle cx="112" cy="171" r="2.5"/></g>
+          </svg>
+          <span class="fire-label" id="fireLabel">Light the fire</span>
+        </button>
+        <span class="scene-caption" aria-hidden="true">A little warmth goes a long way.</span>
+      </div>
+    </section>

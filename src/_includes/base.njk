@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Outfit:wght@300;400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
@@ -36,6 +36,18 @@
   <link rel="stylesheet" href="/css/banner.css">
   <link rel="stylesheet" href="/css/announcements.css">
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    (() => {
+      let theme = "light";
+      try {
+        const savedTheme = localStorage.getItem("campfire-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          theme = savedTheme;
+        }
+      } catch {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 
 <body>
@@ -94,6 +106,38 @@
             document.location.href = "/admin/";
           });
         }
+      });
+    }
+  </script>
+  <script>
+    const fireToggle = document.getElementById("fireToggle");
+    const fireLabel = document.getElementById("fireLabel");
+
+    if (fireToggle) {
+      const syncThemeControl = () => {
+        const isDark = document.documentElement.dataset.theme === "dark";
+        fireToggle.setAttribute("aria-pressed", String(isDark));
+        fireToggle.setAttribute(
+          "aria-label",
+          isDark
+            ? "Put out the campfire and switch to light theme"
+            : "Light the campfire and switch to dark theme"
+        );
+        fireToggle.title = isDark ? "Put out the campfire" : "Light the campfire";
+        if (fireLabel) {
+          fireLabel.textContent = isDark ? "Put out the fire" : "Light the fire";
+        }
+      };
+
+      syncThemeControl();
+      fireToggle.addEventListener("click", () => {
+        const nextTheme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nextTheme);
+        try {
+          localStorage.setItem("campfire-theme", nextTheme);
+        } catch {}
+        syncThemeControl();
       });
     }
   </script>

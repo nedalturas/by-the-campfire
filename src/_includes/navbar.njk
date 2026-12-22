@@ -1,33 +1,11 @@
 
-<nav class="navbar site-navbar is-spaced has-shadow " role="navigation" aria-label="main navigation">
-    <div class="container">
-
-        
-      <div class="navbar-brand">
-        <a class="navbar-item" href="/">
-            {{ site.name }}
-        </a>
-
-        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </a>
-      </div>
-
-      <div id="navbarBasicExample" class="navbar-menu">
-
-        <div class="navbar-end">
-          <a href="/archive" class="navbar-item">
-            Archive
-          </a>
-
-          <a href="/about/" class="navbar-item">
-            About Us
-          </a>
-        </div>
-      </div>
-    </div>
-
-</nav>
+<header class="site-header">
+  <div class="container is-max-widescreen header-inner">
+    <a class="wordmark" href="/" aria-label="{{ site.name }}">By<br>the Campfire</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/#stories">Stories</a>
+      <a href="/about/">About</a>
+      <a href="/archive/">Archive</a>
+    </nav>
+  </div>
+</header>

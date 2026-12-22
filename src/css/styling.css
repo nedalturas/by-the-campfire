@@ -7,8 +7,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +26,7 @@ h6 {
 html,
 body {
   box-sizing: border-box;
-  font-family: var(--font-base);
+  font-family: "DM Sans", var(--font-base);
 }
 
 button,
@@ -42,124 +41,65 @@ textarea {
   font-family: var(--font-heading);
 }
 
-.navbar {
-  top: 0;
-  position: sticky;
+.site-header {
+  background: var(--paper);
+  position: relative;
+  z-index: 100;
+  transition: background var(--transition);
 }
 
-.navbar-brand {
-  font-family: var(--font-heading);
-  font-weight: bold;
-  font-size: 1.2em;
-}
-
-.hero {
-  /* TODO: not the final image yet, preferred non-ai generated */
-  background:
-    linear-gradient(90deg,
-      rgba(25, 21, 19, 0.95) 0%,
-      rgba(25, 21, 19, 0.78) 50%,
-      rgba(25, 21, 19, 0.2) 100%),
-    url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover no-repeat #191513;
-}
-
-.hero .title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
-  color: #f5efe6;
-  max-width: 38rem;
-}
-
-.hero .subtitle {
-  font-family: var(--font-base);
-}
-
-.campfire-quote {
-  max-width: 36rem;
-  margin-top: 1.5rem;
-  padding: 0.2rem 0 0.2rem 1.25rem;
-  border-left: 2px solid #e65c00;
-}
-
-.campfire-quote__text {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  line-height: 1.6;
-  color: #f5efe6;
-  margin: 0;
-}
-
-.campfire-quote__author {
-  margin-top: 0.75rem;
+.header-inner {
+  min-height: 96px;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-base);
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
-  /* TODO: make this base on root as variables */
-  color: #e2d5c5;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
 
-.campfire-quote__author::before {
-  content: "";
+.wordmark {
   display: inline-block;
-  width: 1.25rem;
-  height: 1px;
-
-  /* TODO: make this base on root as variables */
-  background-color: #ff9d5c;
-  flex-shrink: 0;
+  font: 500 25px/0.98 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color var(--transition);
 }
 
-.campfire-quote__author cite {
-  font-style: normal;
+.main-nav {
+  display: flex;
+  gap: clamp(24px, 4vw, 56px);
 }
 
-.post-title:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+.main-nav a {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  transition: color var(--transition);
 }
 
-.post-description {
-  font-family: var(--font-base);
+.main-nav a:hover {
+  color: var(--accent);
 }
 
-.footer-links a {
-  display: block;
-}
-
-/* archive page */
-
-.post-list {
-  line-height: 2.5rem;
-}
-
-/* TODO: move to screens.css */
-@media (min-width: 1024px) {
-  .post-list .post-description {
-    max-width: 85ch;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    overflow: hidden;
-    line-height: 1.5;
-  }
+.wordmark:focus-visible,
+.main-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
 }
 
 @media (max-width: 768px) {
-  .hero {
-    background:
-      linear-gradient(180deg,
-        rgba(25, 21, 19, 0.86) 0%,
-        rgba(25, 21, 19, 0.78) 100%),
-      url(../images/Starlit\ Mountain\ Campfire\ Retreat.png) center / cover no-repeat #191513;
+  .header-inner {
+    min-height: 78px;
   }
 
-  .campfire-quote {
-    margin-top: 1.15rem;
-    padding: 0.15rem 0 0.15rem 1rem;
+  .wordmark {
+    font-size: 21px;
+  }
+
+  .main-nav {
+    gap: 17px;
   }
 }
+
