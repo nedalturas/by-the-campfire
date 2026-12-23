@@ -7,7 +7,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
 */
 
-
 * {
   margin: 0;
   padding: 0;
@@ -61,7 +60,10 @@ textarea {
 
 .wordmark {
   display: inline-block;
-  font: 500 25px/0.98 "Playfair Display", Georgia, serif;
+  font:
+    500 25px/0.98 "Playfair Display",
+    Georgia,
+    serif;
   letter-spacing: -0.8px;
   color: var(--ink);
   text-decoration: none;
@@ -193,7 +195,9 @@ textarea {
   font-family: var(--font-heading);
   font-size: 0.875rem;
   text-decoration: none;
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 .explore-link:hover {
@@ -234,13 +238,21 @@ textarea {
   position: absolute;
   inset: -12% -16% -18%;
   z-index: -2;
-  background: radial-gradient(ellipse 36% 24% at 51% 72%, rgba(138, 75, 39, 0.1), transparent 100%);
+  background: radial-gradient(
+    ellipse 36% 24% at 51% 72%,
+    rgba(138, 75, 39, 0.1),
+    transparent 100%
+  );
   transition: background var(--transition);
   pointer-events: none;
 }
 
 html[data-theme="dark"] .camp-scene::before {
-  background: radial-gradient(ellipse 38% 26% at 51% 72%, rgba(227, 154, 91, 0.22), transparent 100%);
+  background: radial-gradient(
+    ellipse 38% 26% at 51% 72%,
+    rgba(227, 154, 91, 0.22),
+    transparent 100%
+  );
 }
 
 .landscape {
@@ -259,7 +271,9 @@ html[data-theme="dark"] .camp-scene::before {
   fill: var(--scene-ink);
   stroke: none;
   opacity: 0;
-  transition: fill var(--transition), opacity var(--transition);
+  transition:
+    fill var(--transition),
+    opacity var(--transition);
 }
 
 html[data-theme="dark"] .night-sky {
@@ -277,10 +291,12 @@ html[data-theme="dark"] .night-sky {
 .ground-bridge {
   fill: none;
   stroke: var(--scene-ink);
-  stroke-width: 6.0;
+  stroke-width: 6;
   stroke-linecap: round;
   opacity: 1;
-  transition: stroke var(--transition), opacity var(--transition);
+  transition:
+    stroke var(--transition),
+    opacity var(--transition);
 }
 
 .tent-flap-bridge {
@@ -289,7 +305,9 @@ html[data-theme="dark"] .night-sky {
   stroke-width: 6.2;
   stroke-linecap: round;
   opacity: 1;
-  transition: stroke var(--transition), opacity var(--transition);
+  transition:
+    stroke var(--transition),
+    opacity var(--transition);
 }
 
 html[data-theme="dark"] .ground-bridge,
@@ -432,7 +450,10 @@ html[data-theme="dark"] .smoke-unlit {
 }
 
 .fire-logs {
-  transition: fill var(--transition), stroke var(--transition), opacity var(--transition);
+  transition:
+    fill var(--transition),
+    stroke var(--transition),
+    opacity var(--transition);
 }
 
 .fire-logs-lit {
@@ -475,44 +496,118 @@ html[data-theme="light"] .embers {
   font-style: italic;
 }
 
+.campfire {
+  --art: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 34H128M272 34H398M152 34V28M152 8L144 18H149L141 28H163L155 18H160ZM248 34V28M248 8L240 18H245L237 28H259L251 18H256ZM188 31L212 37M212 31L188 37M200 29C189 29 188 19 198 8C197 16 203 16 203 16C213 22 209 29 200 29ZM200 29C195 28 195 23 200 19C205 23 205 28 200 29Z'/%3E%3C/svg%3E");
+  display: block;
+  border: 0;
+  width: min(100%, 400px);
+  height: auto;
+  aspect-ratio: 10 / 1;
+  margin: 2rem auto;
+  background: #4a3f35;
+  -webkit-mask: var(--art) center / contain no-repeat;
+  mask: var(--art) center / contain no-repeat;
+}
+
 @keyframes flame-breathe {
-  0% { transform: rotate(-1deg) scaleX(0.98) scaleY(0.96); }
-  35% { transform: rotate(1.5deg) scaleX(1.02) scaleY(1.04); }
-  70% { transform: rotate(-0.5deg) scaleX(0.99) scaleY(1.01); }
-  100% { transform: rotate(2deg) scaleX(1.03) scaleY(1.06); }
+  0% {
+    transform: rotate(-1deg) scaleX(0.98) scaleY(0.96);
+  }
+  35% {
+    transform: rotate(1.5deg) scaleX(1.02) scaleY(1.04);
+  }
+  70% {
+    transform: rotate(-0.5deg) scaleX(0.99) scaleY(1.01);
+  }
+  100% {
+    transform: rotate(2deg) scaleX(1.03) scaleY(1.06);
+  }
 }
 
 @keyframes flame-outer-flicker {
-  0% { transform: translateX(-1px) skewX(-2deg) scaleY(0.95); }
-  45% { transform: translateX(1px) skewX(2deg) scaleY(1.04); }
-  100% { transform: translateX(0) skewX(-1deg) scaleY(0.98); }
+  0% {
+    transform: translateX(-1px) skewX(-2deg) scaleY(0.95);
+  }
+  45% {
+    transform: translateX(1px) skewX(2deg) scaleY(1.04);
+  }
+  100% {
+    transform: translateX(0) skewX(-1deg) scaleY(0.98);
+  }
 }
 
 @keyframes smoke-rise-a {
-  0% { opacity: 0; transform: translate(0, 8px) scale(0.8); stroke-dashoffset: 100; }
-  18% { opacity: 0.42; }
-  58% { opacity: 0.28; transform: translate(-2px, -22px) scale(0.96); }
-  100% { opacity: 0; transform: translate(1px, -54px) scale(1.14); stroke-dashoffset: 0; }
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.8);
+    stroke-dashoffset: 100;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  58% {
+    opacity: 0.28;
+    transform: translate(-2px, -22px) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1px, -54px) scale(1.14);
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes smoke-rise-b {
-  0% { opacity: 0; transform: translate(0, 8px) scale(0.78); stroke-dashoffset: 100; }
-  20% { opacity: 0.38; }
-  60% { opacity: 0.25; transform: translate(2px, -26px) scale(0.98); }
-  100% { opacity: 0; transform: translate(-1px, -60px) scale(1.16); stroke-dashoffset: 0; }
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.78);
+    stroke-dashoffset: 100;
+  }
+  20% {
+    opacity: 0.38;
+  }
+  60% {
+    opacity: 0.25;
+    transform: translate(2px, -26px) scale(0.98);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-1px, -60px) scale(1.16);
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes smoke-rise-c {
-  0% { opacity: 0; transform: translate(0, 6px) scale(0.76); stroke-dashoffset: 100; }
-  18% { opacity: 0.34; }
-  56% { opacity: 0.22; transform: translate(-1px, -20px) scale(0.95); }
-  100% { opacity: 0; transform: translate(2px, -48px) scale(1.1); stroke-dashoffset: 0; }
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.76);
+    stroke-dashoffset: 100;
+  }
+  18% {
+    opacity: 0.34;
+  }
+  56% {
+    opacity: 0.22;
+    transform: translate(-1px, -20px) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(2px, -48px) scale(1.1);
+    stroke-dashoffset: 0;
+  }
 }
 
 @keyframes ember-rise {
-  0% { opacity: 0; transform: translateY(4px) scale(0.7); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(7px, -34px) scale(0.25); }
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(7px, -34px) scale(0.25);
+  }
 }
 
 @media (max-width: 768px) {
@@ -529,7 +624,6 @@ html[data-theme="light"] .embers {
   .hero h1 {
     font-size: clamp(2.75rem, 11vw, 4.25rem);
   }
-
 
   .desktop-break {
     display: none;
@@ -553,4 +647,3 @@ html[data-theme="light"] .embers {
     animation: none !important;
   }
 }
-
