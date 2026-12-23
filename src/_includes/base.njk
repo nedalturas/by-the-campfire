@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3eadb">
   <title>{% if title %}{{ title }} - {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description | default(site.description) }}">
   <link rel="icon" type="image/png" href="/images/favicon2.ico">
@@ -73,7 +74,7 @@
   {% include "../_includes/home_header.njk" %}
   {% endif %}
 
-  <main class="section">
+  <main class="section" id="stories">
     <div class="container">
       {{ content | safe }}
     </div>
@@ -126,6 +127,10 @@
         if (fireLabel) {
           fireLabel.textContent = isDark ? "Put out the fire" : "Light the fire";
         }
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.content = isDark ? "#191715" : "#f3eadb";
+        }
       };
 
       syncThemeControl();
@@ -137,6 +142,10 @@
           localStorage.setItem("campfire-theme", nextTheme);
         } catch {}
         syncThemeControl();
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.content = nextTheme === "dark" ? "#191715" : "#f3eadb";
+        }
       });
     }
   </script>
