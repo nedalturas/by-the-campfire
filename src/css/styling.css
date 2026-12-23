@@ -41,6 +41,8 @@ textarea {
   font-family: var(--font-heading);
 }
 
+/* nav bar style */
+
 .site-header {
   background: var(--paper);
   position: relative;
