@@ -3,15 +3,6 @@
     <div class="hero-copy">
       <h1 id="hero-title">Gather 'round, someone has a story to tell!</h1>
 
-      {% if quote and quote.q %}
-      <figure class="campfire-quote hero-quote">
-        <figcaption class="campfire-quote__label">Inspiration of the day</figcaption>
-        <blockquote class="campfire-quote__text">“{{ quote.q }}”</blockquote>
-        {% if quote.a %}
-        <cite class="campfire-quote__author">{{ quote.a }}</cite>
-        {% endif %}
-      </figure>
-      {% endif %}
       <a class="explore-link" href="/archive/">Explore stories <span aria-hidden="true">→</span></a>
       <p class="theme-hint">Tap the campfire to change the atmosphere.</p>
     </div>
@@ -88,5 +79,16 @@
         <span class="fire-label" id="fireLabel">Light the fire</span>
       </button>
     </div>
+
+    {% if quote and quote.q %}
+    <figure class="campfire-quote hero-quote">
+      <figcaption class="campfire-quote__label">Inspiration of the day</figcaption>
+      <blockquote class="campfire-quote__text">“{{ quote.q }}”</blockquote>
+      {% if quote.a %}
+      <cite class="campfire-quote__author">{{ quote.a }}</cite>
+      {% endif %}
+    </figure>
+    {% endif %}
+
   </div>
 </section>

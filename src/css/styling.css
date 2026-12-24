@@ -124,6 +124,7 @@ textarea {
   grid-template-columns: minmax(280px, 0.42fr) minmax(420px, 0.58fr);
   align-items: center;
   column-gap: clamp(2rem, 5vw, 5.5rem);
+  row-gap: clamp(2rem, 4vw, 3.25rem);
 }
 
 .hero-copy {
@@ -151,9 +152,14 @@ textarea {
 
 .hero-quote {
   display: grid;
+  grid-column: 1 / -1;
   gap: 0.35rem;
-  max-width: 430px;
-  margin-top: 1.25rem;
+  width: min(680px, calc(100% - 2rem));
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
   color: var(--muted);
 }
 
