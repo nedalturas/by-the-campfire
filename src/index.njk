@@ -18,6 +18,8 @@ showHomeHeader: true
       {% if count < 3 %}
         <article class="latest-post">
           <a class="latest-post__image" href="{{ post.url }}" aria-label="Read {{ post.data.title }}" tabindex="-1">
+            <!---->
+            <!-- TODO: add a fallback image if no image will be inserted by the author -->
             <img
               src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/Starlit Mountain Campfire Retreat.png'))) }}"
               alt="{{ post.data.imageAlt | default(post.data.title) }}"
