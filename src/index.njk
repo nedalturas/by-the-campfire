@@ -15,50 +15,48 @@ showHomeHeader: true
     {% set count = 0 %}
 
     {% for post in postlist | reverse %}
-      {% if count < 3 %}
-        <article class="latest-post">
-          <a class="latest-post__image" href="{{ post.url }}" aria-label="Read {{ post.data.title }}" tabindex="-1">
-            <!---->
-            <!-- TODO: add a fallback image if no image will be inserted by the author -->
-            <img
-              src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/Starlit Mountain Campfire Retreat.png'))) }}"
-              alt="{{ post.data.imageAlt | default(post.data.title) }}"
-              loading="lazy"
-              decoding="async"
-            >
-          </a>
+    {% if count < 3 %}
+    <article class="latest-post">
+      <div class="latest-post__image">
+        <!---->
+        <!-- TODO: add a fallback image if no image will be inserted by the author -->
+        <img
+          src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/Starlit Mountain Campfire Retreat.png'))) }}"
+          alt="{{ post.data.imageAlt | default(post.data.title) }}" loading="lazy" decoding="async">
+      </div>
 
-          <div class="latest-post__meta">
-            <time datetime="{{ post.date.toISOString() }}">{{ post.date | postDate }}</time>
-            {% if post.data.author %}
-              <span>By {{ post.data.author }}</span>
-            {% endif %}
-          </div>
+      <div class="latest-post__meta">
+        <time datetime="{{ post.date.toISOString() }}">{{ post.date | postDate }}</time>
+        {% if post.data.author %}
+        <span>
+          By
+          <i>
+            {{ post.data.author }}
+          </i>
+        </span>
+        {% endif %}
+      </div>
 
-          <h3>
-            <a href="{{ post.url }}">{{ post.data.title }}</a>
-          </h3>
+      <h3>
+        <a class="latest-post__title" href="{{ post.url }}">{{ post.data.title }}</a>
+      </h3>
 
-          {% if post.data.description %}
-            <p class="latest-post__description">{{ post.data.description }}</p>
-          {% endif %}
-
-          {% if post.data.tags %}
-            <div class="latest-post__tags" aria-label="Post topics">
-              {% for tag in post.data.tags %}
-                {% if tag != "post" and tag != "posts" %}
-                  <a class="latest-post__tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
-                {% endif %}
-              {% endfor %}
-            </div>
-          {% endif %}
-
-          <a class="latest-post__link" href="{{ post.url }}" aria-label="Read {{ post.data.title }}">
-            Read story
-          </a>
-        </article>
-        {% set count = count + 1 %}
+      {% if post.data.description %}
+      <p class="latest-post__description" ></p>{{ post.data.description }}</p>
       {% endif %}
+
+      {% if post.data.tags %}
+      <div class="latest-post__tags" aria-label="Post topics">
+        {% for tag in post.data.tags %}
+        {% if tag != "post" and tag != "posts" %}
+        <a class="latest-post__tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% set count = count + 1 %}
+    {% endif %}
     {% endfor %}
   </div>
 </section>

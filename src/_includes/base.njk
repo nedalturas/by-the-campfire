@@ -44,47 +44,43 @@
         if (savedTheme === "dark" || savedTheme === "light") {
           theme = savedTheme;
         }
-      } catch {}
+      } catch { }
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 </head>
 
 <body>
+  <div class="page-content">
+    {% include "banner.njk" %}
+    {% include "navbar.njk"%}
 
+    {% if showHomeHeader %}
+    {% include "../_includes/home_header.njk" %}
+    {% endif %}
 
-  {% include "banner.njk" %}
-  {% include "navbar.njk"%}
+    <hr class="campfire">
 
+    <main class="section" id="stories">
+      <div class="container">
+        {{ content | safe }}
+      </div>
+    </main>
+  </div>
 
-  {% if showHomeHeader %}
-
-  {% include "../_includes/home_header.njk" %}
-  {% endif %}
-
-  <hr class="campfire">
-
-  <main class="section" id="stories">
-    <div class="container">
-      {{ content | safe }}
-    </div>
-  </main>
-
-  <footer class="footer py-5">
-    <div class="container">
-      <div class="columns is-variable is-4">
-
-        <div class="column is-narrow">
+  <footer class="footer site-footer py-5">
+    <div class="container is-max-widescreen">
+      <div class="columns is-mobile is-multiline is-vcentered site-footer__inner">
+        <div class="column is-full-mobile is-narrow-tablet footer-copy-column">
           <p class="footer-copy">&copy; {% year %} By the Campfire</p>
         </div>
 
-        <div class="column is-narrow footer-links">
-          <a href="/docs/" target="_blank" class="footer-doc-link nav-item">Docs & Guidelines</a>
+        <nav class="column is-full-mobile footer-links" aria-label="Footer">
+          <a href="/docs/" target="_blank" class="footer-doc-link">Docs & Guidelines</a>
           <a href="/announcements/" target="_blank" class="footer-doc-link">Announcements</a>
           <a href="https://nedalturas.github.io/anti-claim/" target="_blank" class="footer-doc-link">Dev</a>
-        </div>
+        </nav>
       </div>
-
     </div>
   </footer>
 
@@ -130,7 +126,7 @@
         document.documentElement.setAttribute("data-theme", nextTheme);
         try {
           localStorage.setItem("campfire-theme", nextTheme);
-        } catch {}
+        } catch { }
         syncThemeControl();
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
