@@ -109,6 +109,22 @@
     }
   </script>
   <script>
+    const revealFooter = document.querySelector(".site-footer");
+
+    if (revealFooter) {
+      const syncRevealHeight = () => {
+        const footerHeight = Math.ceil(revealFooter.getBoundingClientRect().height);
+        document.body.style.setProperty("--footer-reveal-height", `${footerHeight}px`);
+      };
+
+      syncRevealHeight();
+      window.addEventListener("resize", syncRevealHeight);
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(syncRevealHeight).observe(revealFooter);
+      }
+    }
+  </script>
+  <script>
     const fireToggle = document.getElementById("fireToggle");
     const fireLabel = document.getElementById("fireLabel");
 

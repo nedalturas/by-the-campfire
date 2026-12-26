@@ -29,22 +29,24 @@ body {
   font-family: "PT Sans", var(--font-base);
 }
 
-@media (min-width: 769px) {
-  body {
-    position: relative;
-    isolation: isolate;
-  }
+body {
+  --footer-reveal-height: 164px;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
 
-  .page-content {
-    position: relative;
-    z-index: 4;
-    background: var(--paper);
-    margin-bottom: 164px;
-  }
+.page-content {
+  position: relative;
+  z-index: 4;
+  background: var(--paper);
+  margin-bottom: var(--footer-reveal-height);
+}
 
-  body {
-    overflow-x: hidden;
-  }
+main.section {
+  position: relative;
+  z-index: 4;
+  background: var(--paper);
 }
 
 button,
@@ -124,6 +126,11 @@ textarea {
 }
 
 .site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
   background: var(--paper-deep);
   color: var(--ink);
   border-top: 1px solid var(--line);
@@ -170,18 +177,7 @@ textarea {
 }
 
 @media (min-width: 769px) {
-  main.section {
-    position: relative;
-    z-index: 4;
-    background: var(--paper);
-  }
-
   .site-footer {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
     min-height: 164px;
     padding: 1rem 1.25rem !important;
     background: var(--paper-deep);
@@ -219,6 +215,10 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  body {
+    --footer-reveal-height: 230px;
+  }
+
   .header-inner {
     min-height: 78px;
   }
