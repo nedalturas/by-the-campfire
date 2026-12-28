@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-:root{
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+:root {
   --font-heading: "Playfair Display", Georgia, serif;
   --font-base: "PT Sans", sans-serif;
   color-scheme: light;
@@ -8,12 +8,12 @@
   --paper-deep: #e9ddca;
   --ink: #28221c;
   --muted: #6b6054;
-  --line: rgba(57, 45, 33, .35);
+  --line: rgba(57, 45, 33, 0.35);
   --accent: #8a4b27;
-  --card: rgba(255, 251, 243, .48);
+  --card: rgba(255, 251, 243, 0.48);
   --scene-sky: #e8ddcc;
   --scene-ink: #4a4035;
-  --shadow: rgba(42, 30, 20, .08);
+  --shadow: rgba(42, 30, 20, 0.08);
   --transition: 650ms ease;
 }
 
@@ -23,12 +23,12 @@ html[data-theme="light"] {
   --paper-deep: #e9ddca;
   --ink: #28221c;
   --muted: #6b6054;
-  --line: rgba(57, 45, 33, .35);
+  --line: rgba(57, 45, 33, 0.35);
   --accent: #8a4b27;
-  --card: rgba(255, 251, 243, .48);
+  --card: rgba(255, 251, 243, 0.48);
   --scene-sky: #e8ddcc;
   --scene-ink: #4a4035;
-  --shadow: rgba(42, 30, 20, .08);
+  --shadow: rgba(42, 30, 20, 0.08);
 }
 
 html[data-theme="dark"] {
@@ -37,15 +37,13 @@ html[data-theme="dark"] {
   --paper-deep: #24201c;
   --ink: #eee1ce;
   --muted: #b7a895;
-  --line: rgba(238, 225, 206, .28);
+  --line: rgba(238, 225, 206, 0.28);
   --accent: #e39a5b;
-  --card: rgba(255, 245, 225, .045);
+  --card: rgba(255, 245, 225, 0.045);
   --scene-sky: #211d1a;
   --scene-ink: #a9967e;
-  --shadow: rgba(0, 0, 0, .2);
+  --shadow: rgba(0, 0, 0, 0.2);
 }
-
-
 
 /* change the select component in archive page, selectauthor feature */
 .select select:focus,
@@ -57,3 +55,24 @@ html[data-theme="dark"] {
   outline: none;
 }
 
+/* HACK: */
+/* custom gap  */
+
+.is-gap-1 {
+  gap: 0.25rem;
+}
+.is-gap-2 {
+  gap: 0.5rem;
+}
+.is-gap-3 {
+  gap: 0.75rem;
+}
+.is-gap-4 {
+  gap: 1rem;
+}
+.is-gap-5 {
+  gap: 1.5rem;
+}
+.is-gap-6 {
+  gap: 3rem;
+}

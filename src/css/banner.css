@@ -6,11 +6,11 @@
   width: 100%;
   position: relative;
   z-index: 101;
-  background: linear-gradient(90deg, #221a16 0%, #2b1f1a 50%, #221a16 100%);
-  border-bottom: 1px solid rgba(230, 92, 0, 0.28);
+  /* background: linear-gradient(90deg, #221a16 0%, #2b1f1a 50%, #221a16 100%); */
+  background-color: var(--paper) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  font-family: var(--font-sans);
-  color: var(--text-main);
+  font-family: var(--font-base);
+  color: var(--muted);
   max-height: 140px;
   opacity: 1;
   overflow: hidden;
@@ -76,7 +76,7 @@
 
 /* Announcement action link */
 .site-banner__link {
-  color: #ff9d5c;
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 600;
@@ -133,16 +133,17 @@
 
 /* 1. Accent: Ember flame glow with warm gradients */
 .site-banner--accent {
-  background: linear-gradient(90deg, #38190e 0%, #4c2212 50%, #38190e 100%);
-  border-bottom: 1px solid rgba(230, 92, 0, 0.55);
-  box-shadow: 0 4px 18px rgba(230, 92, 0, 0.18);
+  /* background: linear-gradient(90deg, #38190e 0%, #4c2212 50%, #38190e 100%); */
+    background-color: var(--paper);
+  /* border-bottom: 1px solid rgba(230, 92, 0, 0.55); */
+  box-shadow: 0 4px 18px var(--shadow);
+
 }
 
 .site-banner--accent .site-banner__badge {
-  background: var(--fire-main);
-  border-color: #ff8533;
-  color: #ffffff;
-  box-shadow: 0 0 8px rgba(230, 92, 0, 0.35);
+  /* background: var(--accent); */
+  /* border-color: #ff8533; */
+  color: var(--ink);
 }
 
 /* 2. Subtle: Quiet charcoal surface matching standard surfaces */

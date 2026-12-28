@@ -39,6 +39,27 @@
     {% set storageKey = "campfire_banner_" + (b.id | default("announcement")) %}
     {% set bannerStyle = b.style | default("default") %}
 
+    <!-- TODO: fix the banner component and convert to bulma writing -->
+    <div class="notification ">
+        <div class="container is-max-widescreen">
+            <div class="is-flex is-justify-content-space-between">
+                
+               <div  class="is-flex is-gap-3">
+                
+                   <span class="tag is-primary">{{ b.badge }}</span>
+                   <p>
+                   {{ b.message }}
+                   </p>
+               </div>
+
+               <button type="" class="delete is-align-self-flex-end"></button> 
+            </div>
+            
+        </div>
+
+        </div>
+    </div>
+
     <aside
       class="site-banner site-banner--{{ bannerStyle }}"
       id="{{ bannerElId }}"
@@ -46,7 +67,7 @@
       role="region"
       aria-label="Site announcement"
     >
-      <div class="site-banner__container container">
+      <div class=" container is-max-widescreen">
         <div class="site-banner__content">
           {% if b.badge %}
             <span class="site-banner__badge">{{ b.badge }}</span>
@@ -109,6 +130,17 @@
       }, 300);
     };
   }
+
+
+  document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('.notification .delete, .message .delete')
+          .forEach((closeBtn) =>{
+              const banner = closeBtn.parentNode.closest('.notification, .message');
+              closeBtn.addEventListener('click', () => {
+                  banner.remove();
+              })
+          })
+  })
 </script>
 
 {# Automatically render banner when included unless explicitly imported as macro-only #}
