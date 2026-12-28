@@ -40,50 +40,34 @@
     {% set bannerStyle = b.style | default("default") %}
 
     <!-- TODO: fix the banner component and convert to bulma writing -->
-    <div class="notification ">
-        <div class="container is-max-widescreen">
-            <div class="is-flex is-justify-content-space-between">
-                
-               <div  class="is-flex is-gap-3">
-                
-                   <span class="tag is-primary">{{ b.badge }}</span>
-                   <p>
-                   {{ b.message }}
-                   </p>
-               </div>
-
-               <button type="" class="delete is-align-self-flex-end"></button> 
-            </div>
-            
-        </div>
-
-        </div>
-    </div>
+    {##}
 
     <aside
-      class="site-banner site-banner--{{ bannerStyle }}"
+      class="notification site-banner site-banner--{{ bannerStyle }}"
+
       id="{{ bannerElId }}"
       data-banner-id="{{ b.id | default('announcement') }}"
       role="region"
       aria-label="Site announcement"
     >
-      <div class=" container is-max-widescreen">
-        <div class="site-banner__content">
-          {% if b.badge %}
-            <span class="site-banner__badge">{{ b.badge }}</span>
-          {% endif %}
-          <span class="site-banner__message">{{ b.message }}</span>
-          {% if b.link_url %}
-            <a href="{{ b.link_url }}" class="site-banner__link">
-              {{ b.link_text | default("Learn more →") }}
-            </a>
-          {% endif %}
-        </div>
+      <div class="container is-max-widescreen">
+        <div class=" is-flex is-justify-content-space-between">
+            <div class="is-flex is-gap-3">
+              {% if b.badge %}
+                <span class="site-banner__badge tag is-black">{{ b.badge }}</span>
+              {% endif %}
+              <span class="site-banner__message">{{ b.message }}</span>
+              {% if b.link_url %}
+                <a href="{{ b.link_url }}" class="site-banner__link">
+                  {{ b.link_text | default("Learn more →") }}
+                </a>
+              {% endif %}
+            </div>
 
         {% if b.dismissable != false %}
           <button
             type="button"
-            class="site-banner__close"
+            class=" delete"
             aria-label="Dismiss banner"
             title="Dismiss announcement"
             onclick="dismissCampfireBanner('{{ bannerElId }}', '{{ storageKey }}')"
@@ -94,6 +78,8 @@
             </svg>
           </button>
         {% endif %}
+        </div>
+
       </div>
 
       {% if b.dismissable != false %}
@@ -112,6 +98,7 @@
         </script>
       {% endif %}
     </aside>
+
   {% endif %}
 {% endmacro %}
 
