@@ -69,19 +69,19 @@ title: Archive
                     </div>
 
                     <div class="column">
-                        <p class="is-size-7 has-text-grey-dark mb-2">
-                            <time>{{ post.date | postDate }}</time>
+                        <p class="archive-post__meta mb-2">
+                            <time datetime="{{ post.date.toISOString() }}">{{ post.date | postDate }}</time>
                             {% if post.data.author %}
-                            <span class="mx-2">|</span>By <strong>{{ post.data.author }}</strong>
+                            <span class="archive-post__sep" aria-hidden="true">|</span>By <strong class="archive-post__author">{{ post.data.author }}</strong>
                             {% endif %}
                         </p>
 
-                        <h2 class="title is-4 mb-2">
-                            <a href="{{ post.url }}" class="latest-post__title">{{ post.data.title }}</a>
+                        <h2 class="archive-post__heading mb-2">
+                            <a href="{{ post.url }}" class="latest-post__title archive-post__title">{{ post.data.title }}</a>
                         </h2>
 
                         {% if post.data.description %}
-                        <p class="mb-3">{{ post.data.description }}</p>
+                        <p class="archive-post__description mb-3">{{ post.data.description }}</p>
                         {% endif %}
 
                         {% if post.data.tags %}
@@ -99,7 +99,7 @@ title: Archive
             {% if not loop.last %}
             {% endif %}
             {% else %}
-            <p class="has-text-centered py-6">No stories have been published yet.</p>
+            <p class="archive-empty has-text-centered py-6">No stories have been published yet.</p>
             {% endfor %}
         </div>
     </div>

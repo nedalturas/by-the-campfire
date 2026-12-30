@@ -3,26 +3,59 @@ layout: base.njk
 ---
 
 <div class="columns is-centered">
-    <article class="column is-10-tablet is-8-desktop">
-        <header class="has-text-centered mb-6">
-            <h1 class="title is-2 is-size-3-mobile mb-4">{{ title }}</h1>
-            <p class="subtitle is-6 mb-2">By {{ author }}</p>
-            <p class="is-size-7 has-text-grey-dark">{{ date | postDate }}</p>
+    <article class="column is-10-tablet is-9-desktop post-article">
+        <div class="post-hero">
+            <figure class="post-cover">
+                <img
+                    class="post-cover__img"
+                    src="{{ image | default(thumbnail | default(cover | default('/images/fallback_cover.jpg'))) }}"
+                    alt="{{ imageAlt | default(title) }}"
+                    decoding="async">
+            </figure>
 
-            {% if tags %}
-            <div class="tags is-centered mt-4">
+            <header class="post-header has-text-centered">
+                {% if tags %}
+                {% set firstTag = "" %}
                 {% for tag in tags %}
-                {% if tag != "post" and tag != "posts" %}
-                <a href="/tags/{{ tag | slugify }}/" class="tag is-light">{{ tag }}</a>
+                {% if not firstTag and tag != "post" and tag != "posts" %}
+                {% set firstTag = tag %}
                 {% endif %}
                 {% endfor %}
-            </div>
-            {% endif %}
-        </header>
+                {% if firstTag %}
+                <p class="post-header__eyebrow">
+                    <a href="/tags/{{ firstTag | slugify }}/">{{ firstTag }}</a>
+                </p>
+                {% endif %}
+                {% endif %}
 
-        <hr class="my-6">
+                <h1 class="post-header__title">{{ title }}</h1>
 
-        <div class="content is-medium">
+                {% if description %}
+                <p class="post-header__description">{{ description }}</p>
+                {% endif %}
+
+                <p class="post-header__meta">
+                    <time datetime="{{ date.toISOString() }}">{{ date | postDate }}</time>
+                    {% if author %}
+                    <span class="post-header__sep" aria-hidden="true">|</span>By <strong class="post-header__author">{{ author }}</strong>
+                    {% endif %}
+                </p>
+
+                {% if tags %}
+                <div class="latest-post__tags post-header__tags" aria-label="Post topics">
+                    {% for tag in tags %}
+                    {% if tag != "post" and tag != "posts" %}
+                    <a href="/tags/{{ tag | slugify }}/" class="latest-post__tag">{{ tag }}</a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </header>
+        </div>
+
+        <hr class="campfire">
+
+        <div class="post-body content">
             {% if body %}
             {{ body | markdownify | safe }}
             {% else %}
@@ -30,21 +63,21 @@ layout: base.njk
             {% endif %}
         </div>
 
-        <section class="mt-6">
-            <hr class="my-6">
+        <section class="post-comments">
+            <hr class="post-divider">
             <div id="HCB_comment_box"><a href="http://www.htmlcommentbox.com">HTML Comment Box</a> is loading comments...
             </div>
             <link rel="stylesheet" type="text/css"
                 href="https://www.htmlcommentbox.com/static/skins/bootstrap/twitter-bootstrap.css?v=0" />
-            <script type="text/javascript" id="hcb"> /*<!--*/ if (!window.hcb_user) { hcb_user = {}; } (function () { var s = document.createElement("script"), l = hcb_user.PAGE || ("" + window.location).replace(/'/g, "%27"), h = "https://www.htmlcommentbox.com"; s.setAttribute("type", "text/javascript"); s.setAttribute("src", h + "/jread?page=" + encodeURIComponent(l).replace("+", "%2B") + "&mod=%241%24wq1rdBcg%24H73KCO5k96lUuEJwLIPeV." + "&opts=16798&num=10&ts=1780577409751"); if (typeof s != "undefined") document.getElementsByTagName("head")[0].appendChild(s); })();
-                hcb_user = {
-                    comments_header: "Share your thoughts"
-                }
+            <script type="text/javascript" id="hcb"> /*<!--*/
+                if (!window.hcb_user) { window.hcb_user = {}; }
+                window.hcb_user.comments_header = "Share your thoughts";
+                (function () { var s = document.createElement("script"), l = hcb_user.PAGE || ("" + window.location).replace(/'/g, "%27"), h = "https://www.htmlcommentbox.com"; s.setAttribute("type", "text/javascript"); s.setAttribute("src", h + "/jread?page=" + encodeURIComponent(l).replace("+", "%2B") + "&mod=%241%24wq1rdBcg%24H73KCO5k96lUuEJwLIPeV." + "&opts=16798&num=10&ts=1780577409751"); if (typeof s != "undefined") document.getElementsByTagName("head")[0].appendChild(s); })();
             </script>
         </section>
 
-        <footer class="has-text-centered mt-6">
-            <a href="/" class="button is-light">Back to the fire</a>
+        <footer class="post-footer has-text-centered">
+            <a href="/" class="post-back-link">Back to the fire</a>
         </footer>
     </article>
 </div>

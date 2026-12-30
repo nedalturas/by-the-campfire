@@ -1,9 +1,35 @@
 /* Announcements Page */
 
+.announcements-page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.announcements-header {
+  padding-bottom: 0.5rem;
+}
+
+.announcements-header__title {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.announcements-header__subtitle {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
 .announcements-wrapper {
-  max-width: 720px;
-  margin: 0 auto;
-  padding-bottom: var(--spacing-xl);
+  max-width: 68ch;
+  margin: 2.5rem auto 0;
+  padding-bottom: 2rem;
 }
 
 .announcements-date-group {
@@ -11,20 +37,21 @@
 }
 
 .announcements-month-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(230, 92, 0, 0.18);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
   position: sticky;
-  top: 70px;
-  background-color: var(--bg-color);
+  top: 0;
+  background-color: var(--paper);
   z-index: 10;
 }
 
 .announcements-month-title {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.01em;
   margin: 0;
 }
 
@@ -36,7 +63,7 @@
 /* Individual entry */
 .announcement-entry {
   padding: 1.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--line);
   scroll-margin-top: 120px;
 }
 
@@ -46,17 +73,17 @@
 
 /* Featured entry: marks the announcement currently shown in the site banner */
 .announcement-entry--featured {
-  background: rgba(230, 92, 0, 0.035);
-  padding: 1.5rem;
-  border-radius: 6px;
-  border-bottom: none;
-  margin-bottom: 1.5rem;
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--line);
+  margin: 0.5rem 0;
 }
 
 /* Target highlight when navigated via banner link or anchor */
 @keyframes entryHighlight {
   0% {
-    background-color: rgba(230, 92, 0, 0.12);
+    background-color: color-mix(in srgb, var(--accent) 16%, transparent);
   }
 
   100% {
@@ -66,17 +93,16 @@
 
 @keyframes entryHighlightFeatured {
   0% {
-    background-color: rgba(230, 92, 0, 0.15);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
   }
 
   100% {
-    background-color: rgba(230, 92, 0, 0.035);
+    background-color: var(--card);
   }
 }
 
 .announcement-entry:target {
   animation: entryHighlight 2.5s ease-out forwards;
-  border-radius: 6px;
 }
 
 .announcement-entry--featured:target {
@@ -88,60 +114,73 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .announcement-entry__date {
+  font-family: var(--font-base);
   font-size: 0.82rem;
-  color: var(--text-muted);
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
 .announcement-entry__badge {
+  font-family: var(--font-base);
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.12rem 0.4rem;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.45rem;
   border-radius: 3px;
-  background: rgba(230, 92, 0, 0.12);
-  color: #ff9d5c;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
   line-height: 1.3;
 }
 
 .announcement-entry__featured-mark {
+  font-family: var(--font-base);
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.12rem 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.45rem;
   border-radius: 3px;
-  background: rgba(255, 183, 3, 0.1);
-  color: #ffb703;
+  background: var(--paper-deep);
+  color: var(--ink);
   line-height: 1.3;
 }
 
 /* Entry title */
 .announcement-entry__title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1.4;
-  color: #ffffff;
-  margin: 0 0 0.75rem;
-  font-weight: 400;
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 0.75rem !important;
+  font-weight: 500;
 }
 
 /* Entry content */
 .announcement-entry__content {
-  color: var(--text-main);
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-family: var(--font-base);
+  font-size: 1rem;
   line-height: 1.75;
 }
 
 .announcement-entry__content p {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .announcement-entry__content p:last-child {
   margin-bottom: 0;
+}
+
+.announcement-entry__content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Footer link */
@@ -150,22 +189,23 @@
 }
 
 .announcement-entry__link {
-  color: var(--fire-main);
-  font-size: 0.88rem;
-  font-weight: 500;
+  color: var(--accent);
+  font-family: var(--font-base);
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-  border-bottom: 1px solid rgba(230, 92, 0, 0.3);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   padding-bottom: 1px;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .announcement-entry__link:hover {
-  color: #ff9d5c;
-  border-bottom-color: #ff9d5c;
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .announcement-entry__link:focus-visible {
-  outline: 2px solid var(--fire-main);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -174,9 +214,9 @@
 .announcements-empty {
   text-align: center;
   padding: 3rem 1rem;
-  color: var(--text-muted);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-style: italic;
 }
 
 @media (max-width: 600px) {
@@ -185,10 +225,10 @@
   }
 
   .announcements-month-title {
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   .announcement-entry__title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
   }
 }
