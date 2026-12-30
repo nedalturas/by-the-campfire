@@ -4,8 +4,8 @@
   <div class="container is-max-widescreen header-inner">
     <a class="wordmark" href="/" aria-label="{{ site.name }}">{{ site.name }}</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/archive/">Archive</a>
-      <a href="/about/">About</a>
+      <a href="/archive/"{% if page.url == "/archive/" %} class="is-active" aria-current="page"{% endif %}>Archive</a>
+      <a href="/about/"{% if page.url == "/about/" %} class="is-active" aria-current="page"{% endif %}>About</a>
     </nav>
   </div>
-</>
+</nav>
