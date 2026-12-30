@@ -996,3 +996,89 @@ html[data-theme="light"] .embers {
     animation: none !important;
   }
 }
+
+/* Archive header & author filter */
+.archive-header {
+  padding-top: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.archive-header__title {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.archive-header__subtitle {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.archive-filter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.archive-filter__label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.archive-filter .select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--muted);
+  right: 0.5rem;
+}
+
+.archive-filter .select:hover:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--accent);
+}
+
+.archive-filter .select select {
+  background-color: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 1.75rem;
+  min-width: 10rem;
+  transition: border-color 0.2s ease;
+}
+
+.archive-filter .select select:hover,
+.archive-filter .select select:focus {
+  border-bottom-color: var(--accent);
+  box-shadow: none;
+}
+
+.archive-filter .select select:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 2px 0 0 var(--accent);
+}
+
+.archive-filter .select select option {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.archive-post {
+  position: relative;
+}
+
+.archive-post:hover .latest-post__title {
+  color: var(--accent);
+}
+
+.archive-post__cover {
+  object-fit: cover;
+  border-radius: 4px;
+}

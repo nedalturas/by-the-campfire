@@ -4,6 +4,8 @@ title: Welcome to the Campfire
 showHomeHeader: true
 ---
 
+<hr class="campfire">
+
 <section class="latest-posts" aria-labelledby="latest-posts-heading">
   <header class="latest-posts__header">
     <h2 id="latest-posts-heading">Latest Posts</h2>
@@ -18,10 +20,8 @@ showHomeHeader: true
     {% if count < 3 %}
     <article class="latest-post">
       <div class="latest-post__image">
-        <!---->
-        <!-- TODO: add a fallback image if no image will be inserted by the author -->
         <img
-          src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/Starlit Mountain Campfire Retreat.png'))) }}"
+          src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/fallback_cover.jpg'))) }}"
           alt="{{ post.data.imageAlt | default(post.data.title) }}" loading="lazy" decoding="async">
       </div>
 

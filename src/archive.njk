@@ -20,72 +20,87 @@ title: Archive
     })
 </script>
 
+<!-- TODO: replace the fallback_cover with a handmade on -->
 
-<section class="container is-max-widescreen columns  mb-5">
-    <header class="column is-10-tablet is-9-desktop">
-        <div class="columns is-vcentered is-variable is-5">
-            <div class="column">
-                <h1 class="title is-2 mb-2">The Archive</h1>
-                <p class="subtitle is-6 mb-0">All the stories we have told around the fire.</p>
-            </div>
+<div class="columns is-centered">
+    <div class="column is-10-tablet is-9-desktop">
+        <header class="archive-header has-text-centered">
+            <h1 class="archive-header__title title is-2">The Archive</h1>
+            <p class="archive-header__subtitle">All the stories we have told around the fire.</p>
+        </header>
 
-            <div class="column is-4-desktop">
-                <div class="field">
-                    <label class="label is-size-7" for="select_author_dropdown">Filter by author</label>
-                    <div class="control">
-                        <div class="select is-fullwidth">
-                            <select name="author" id="select_author_dropdown">
-                                <option value="">All Authors</option>
-                                {% set seen = [] %}
-                                {% for post in collections.posts %}
-                                {% if post.data.author and post.data.author not in seen %}
-                                {% set seen = seen.concat([post.data.author]) %}
-                                <option value="{{ post.data.author }}">{{ post.data.author }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
+
+        <div class="is-flex is-justify-content-center is-align-items-center mb-4">
+            <div class="archive-filter">
+                <label class="archive-filter__label" for="select_author_dropdown">Author</label>
+                <div class="control">
+                    <div class="select is-small">
+                        <select name="author" id="select_author_dropdown">
+                            <option value="">All Authors</option>
+                            {% set seen = [] %}
+                            {% for post in collections.posts %}
+                            {% if post.data.author and post.data.author not in seen %}
+                            {% set seen = seen.concat([post.data.author]) %}
+                            <option value="{{ post.data.author }}">{{ post.data.author }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
                     </div>
                 </div>
             </div>
         </div>
-    </header>
-</section>
 
-{% set postslist = collections.posts %}
-<div class="columns is-centered">
-    <div class="column is-10-tablet is-9-desktop">
-{% for post in postslist | reverse %}
-<article class="py-5" data-author="{{ post.data.author }}">
-    <p class="is-size-7 has-text-grey-dark mb-2">
-        <time>{{ post.date | postDate }}</time>
-        {% if post.data.author %}
-        <span class="mx-2">|</span>By <strong>{{ post.data.author }}</strong>
-        {% endif %}
-    </p>
+        <hr class="campfire">
 
-    <h2 class="title is-4 mb-2">
-        <a href="{{ post.url }}" class="has-text-black is-underlined">{{ post.data.title }}</a>
-    </h2>
+        {% set postslist = collections.posts %}
+        <div class="is-flex is-flex-direction-column">
+            {% for post in postslist | reverse %}
+            <article class="archive-post py-5" data-author="{{ post.data.author }}">
+                <div class="columns is-vcentered is-variable is-5">
+                    <div class="column is-4-tablet is-3-desktop">
+                        <figure class="image is-1by1">
+                            <img
+                                class="archive-post__cover"
+                                src="{{ post.data.image | default(post.data.thumbnail | default(post.data.cover | default('/images/fallback_cover.jpg'))) }}"
+                                alt="{{ post.data.imageAlt | default(post.data.title) }}"
+                                loading="lazy"
+                                decoding="async">
+                        </figure>
+                    </div>
 
-    {% if post.data.description %}
-    <p class="mb-3">{{ post.data.description }}</p>
-    {% endif %}
+                    <div class="column">
+                        <p class="is-size-7 has-text-grey-dark mb-2">
+                            <time>{{ post.date | postDate }}</time>
+                            {% if post.data.author %}
+                            <span class="mx-2">|</span>By <strong>{{ post.data.author }}</strong>
+                            {% endif %}
+                        </p>
 
-    {% if post.data.tags %}
-    <p class="is-size-7 has-text-grey-dark is-uppercase">
-        <span class="has-text-weight-semibold">Filed under:</span>
-        {% for tag in post.data.tags %}
-        {% if tag != "post" and tag != "posts" %}
-        <a href="/tags/{{ tag | slugify }}/" class="has-text-grey-dark is-underlined mr-2">{{ tag }}</a>
-        {% endif %}
-        {% endfor %}
-    </p>
-    {% endif %}
-</article>
-{% if not loop.last %}
-<!-- <hr class="my-0"> -->
-{% endif %}
-{% endfor %}
+                        <h2 class="title is-4 mb-2">
+                            <a href="{{ post.url }}" class="latest-post__title">{{ post.data.title }}</a>
+                        </h2>
+
+                        {% if post.data.description %}
+                        <p class="mb-3">{{ post.data.description }}</p>
+                        {% endif %}
+
+                        {% if post.data.tags %}
+                        <div class="latest-post__tags" aria-label="Post topics">
+                            {% for tag in post.data.tags %}
+                            {% if tag != "post" and tag != "posts" %}
+                            <a class="latest-post__tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% if not loop.last %}
+            {% endif %}
+            {% else %}
+            <p class="has-text-centered py-6">No stories have been published yet.</p>
+            {% endfor %}
+        </div>
     </div>
 </div>
