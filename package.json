@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "eleventy --serve",
+    "dev": "npm run build && node server.js",
+    "start": "node server.js",
     "build": "eleventy",
     "debug": "cross-env DEBUG=Eleventy:Benchmark*,Eleventy:Template* npx @11ty/eleventy --dryrun --quiet 2> debug.log",
     "test": "node --test test.js"
@@ -16,10 +17,6 @@
   "dependencies": {
     "@11ty/eleventy": "^3.1.5",
     "js-yaml": "^5.4.2",
-    "luxon": "^3.7.2",
-    "netlify-cli": "^23.14.0"
-  },
-  "devDependencies": {
-    "cross-env": "^10.1.0"
+    "luxon": "^3.7.2"
   }
 }
