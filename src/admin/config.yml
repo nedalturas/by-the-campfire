@@ -27,7 +27,7 @@ collections:
       - {label: "Body", name: "body", widget: "markdown"}
       - {label: "Author Notes", name: "author_notes", widget: "markdown", required: false}
       - {label: "Editor Notes", name: "editor_notes", widget: "markdown", required: false}
-      - {label: "Cover Image", name: "image", widge: "image", required: false, media_folder: "/src/images", public_folder: "/images"}
+      - {label: "Cover Image", name: "image", widget: "image", required: false, media_folder: "/src/images", public_folder: "/images"}
 
 
   - name: "docs"
