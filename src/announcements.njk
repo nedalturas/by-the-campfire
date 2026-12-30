@@ -26,33 +26,35 @@ permalink: /announcements/
             <div class="announcements-list">
               {% for item in group.items %}
                 <article class="announcement-entry{% if item.data.is_banner %} announcement-entry--featured{% endif %}" id="{{ item.fileSlug }}">
-                  <div class="announcement-entry__meta">
+                  <p class="announcement-entry__meta">
                     <time class="announcement-entry__date" datetime="{{ item.date.toISOString() if item.date.toISOString else item.date }}">
                       {{ item.date | longDate }}
                     </time>
-
                     {% if item.data.badge %}
+                      <span class="announcement-entry__dot" aria-hidden="true">&middot;</span>
                       <span class="announcement-entry__badge">{{ item.data.badge }}</span>
                     {% endif %}
-
                     {% if item.data.is_banner %}
+                      <span class="announcement-entry__dot" aria-hidden="true">&middot;</span>
                       <span class="announcement-entry__featured-mark" title="Currently shown in the site banner">Featured</span>
                     {% endif %}
-                  </div>
+                  </p>
 
-                  <h3 class="announcement-entry__title">{{ item.data.title }}</h3>
+                  <h3 class="announcement-entry__title">
+                    <a href="{{ item.url }}" class="announcement-entry__title-link">{{ item.data.title }}</a>
+                  </h3>
 
-                  <div class="announcement-entry__content">
-                    {{ item.templateContent | default(item.data.body | markdownify) | safe }}
-                  </div>
+                  <p class="announcement-entry__excerpt">
+                    {% if item.data.banner_text %}
+                      {{ item.data.banner_text }}
+                    {% else %}
+                      {{ (item.templateContent | default(item.data.body | markdownify)) | striptags | truncate(180) }}
+                    {% endif %}
+                  </p>
 
-                  {% if item.data.link_url %}
-                    <footer class="announcement-entry__footer">
-                      <a href="{{ item.data.link_url }}" class="announcement-entry__link">
-                        {{ item.data.link_text | default("Read the full notice") }}
-                      </a>
-                    </footer>
-                  {% endif %}
+                  <footer class="announcement-entry__footer">
+                    <a href="{{ item.url }}" class="announcement-entry__link">Read more</a>
+                  </footer>
                 </article>
               {% endfor %}
             </div>

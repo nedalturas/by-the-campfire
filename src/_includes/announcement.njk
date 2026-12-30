@@ -1,0 +1,39 @@
+---
+layout: base.njk
+---
+
+<div class="columns is-centered">
+  <article class="column is-10-tablet is-9-desktop post-article">
+    <header class="post-header has-text-centered announcement-single__header">
+      <p class="announcement-entry__meta announcement-single__meta">
+        <time class="announcement-entry__date" datetime="{{ date.toISOString() if date.toISOString else date }}">
+          {{ date | longDate }}
+        </time>
+        {% if badge %}
+          <span class="announcement-entry__dot" aria-hidden="true">&middot;</span>
+          <span class="announcement-entry__badge">{{ badge }}</span>
+        {% endif %}
+        {% if is_banner %}
+          <span class="announcement-entry__dot" aria-hidden="true">&middot;</span>
+          <span class="announcement-entry__featured-mark">Featured</span>
+        {% endif %}
+      </p>
+
+      <h1 class="post-header__title">{{ title }}</h1>
+    </header>
+
+    <hr class="campfire">
+
+    <div class="post-body content">
+      {% if body %}
+        {{ body | markdownify | safe }}
+      {% else %}
+        {{ content | safe }}
+      {% endif %}
+    </div>
+
+    <footer class="post-footer has-text-centered">
+      <a href="/announcements/" class="post-back-link">Back to announcements</a>
+    </footer>
+  </article>
+</div>
