@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f3eadb">
   <title>{% if title %}{{ title }} - {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ description | default(site.description) }}">
-  <link rel="icon" type="image/png" href="/images/favicon2.ico">
+  <link id="campfire-favicon" rel="icon" href="/images/favicon-light.svg" type="image/svg+xml">
   <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.name }}{% endif %}">
   <meta property="og:type" content="website">
   <meta property="og:description" content="{{ description | default(site.description) }}">
@@ -46,6 +46,12 @@
         }
       } catch { }
       document.documentElement.setAttribute("data-theme", theme);
+      const favicon = document.getElementById("campfire-favicon");
+      if (favicon) {
+        favicon.href = theme === "dark"
+          ? "/images/favicon-dark.svg"
+          : "/images/favicon-light.svg";
+      }
     })();
   </script>
 </head>
@@ -143,6 +149,12 @@
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
           themeMeta.content = isDark ? "#191715" : "#f3eadb";
+        }
+        const favicon = document.getElementById("campfire-favicon");
+        if (favicon) {
+          favicon.href = isDark
+            ? "/images/favicon-dark.svg"
+            : "/images/favicon-light.svg";
         }
       };
 
