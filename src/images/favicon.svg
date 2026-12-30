@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .cf-stroke { stroke: #28221c; }
+    .cf-fill { fill: #28221c; }
+    @media (prefers-color-scheme: dark) {
+      .cf-stroke { stroke: #f3eadb }
+      .cf-fill { fill: #eee1ce; }
+    }
+  </style>
+  <defs>
+    <mask id="campfire-log-cut">
+      <rect width="32" height="32" fill="#ffffff" />
+      <g transform="rotate(14 16 25.8)">
+        <rect x="5.4" y="23.9" width="21.2" height="3.8" rx="1.9" fill="#000000" stroke="#000000" stroke-width="1.9" />
+      </g>
+    </mask>
+  </defs>
+  <g class="cf-stroke" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 -0.4)">
+      <path d="M16 20.5 C11.3 20.5 8.7 17.6 8.9 13.8 C9.0 11.7 9.9 9.8 11.3 8.3 C11.3 10.3 12.2 11.6 13.5 12.1 C13.0 8.6 14.2 5.2 16.5 2.9 C16.9 6.0 18.2 8.3 19.1 11.0 C19.9 10.3 20.8 9.2 21.3 8.1 C22.7 10.1 23.3 12.4 23.1 14.6 C22.8 18.1 20.1 20.5 16 20.5 Z" />
+      <path d="M16 20.5 C14.1 20.5 13.2 18.8 13.6 16.9 C13.9 15.5 14.8 14.1 16.0 12.8 C17.2 14.1 18.1 15.5 18.4 16.9 C18.8 18.8 17.9 20.5 16 20.5 Z" />
+    </g>
+    <g mask="url(#campfire-log-cut)">
+      <g transform="rotate(-14 16 25.8)">
+        <rect x="5.4" y="23.9" width="21.2" height="3.8" rx="1.9" />
+      </g>
+    </g>
+    <g transform="rotate(14 16 25.8)">
+      <rect x="5.4" y="23.9" width="21.2" height="3.8" rx="1.9" />
+    </g>
+  </g>
+  <g class="cf-fill">
+    <circle cx="10.6" cy="6.2" r="0.74" />
+    <circle cx="21.8" cy="5.1" r="0.69" />
+    <circle cx="24.4" cy="8.6" r="0.54" />
+  </g>
+</svg>

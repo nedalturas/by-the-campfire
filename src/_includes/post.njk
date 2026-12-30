@@ -1,47 +1,83 @@
 ---
 layout: base.njk
 ---
-<article class="post">
-    <header class="post-header">
-        <h1 class="post-title">{{ title }}</h1>
-        <div class="post-meta">
-            <span class="post-author">By <span class="author-name">{{ author }}</span></span> /
-            <span class="post-date">{{ date | postDate }}</span>
+
+<div class="columns is-centered">
+    <article class="column is-10-tablet is-9-desktop post-article">
+        <div class="post-hero">
+            <figure class="post-cover">
+                <img
+                    class="post-cover__img"
+                    src="{{ image | default(thumbnail | default(cover | default('/images/fallback_cover.jpg'))) }}"
+                    alt="{{ imageAlt | default(title) }}"
+                    decoding="async">
+            </figure>
+
+            <header class="post-header has-text-centered">
+                {% if tags %}
+                {% set firstTag = "" %}
+                {% for tag in tags %}
+                {% if not firstTag and tag != "post" and tag != "posts" %}
+                {% set firstTag = tag %}
+                {% endif %}
+                {% endfor %}
+                {% if firstTag %}
+                <p class="post-header__eyebrow">
+                    <a href="/tags/{{ firstTag | slugify }}/">{{ firstTag }}</a>
+                </p>
+                {% endif %}
+                {% endif %}
+
+                <h1 class="post-header__title">{{ title }}</h1>
+
+                {% if description %}
+                <p class="post-header__description">{{ description }}</p>
+                {% endif %}
+
+                <p class="post-header__meta">
+                    <time datetime="{{ date.toISOString() }}">{{ date | postDate }}</time>
+                    {% if author %}
+                    <span class="post-header__sep" aria-hidden="true">|</span>By <strong class="post-header__author">{{ author }}</strong>
+                    {% endif %}
+                </p>
+
+                {% if tags %}
+                <div class="latest-post__tags post-header__tags" aria-label="Post topics">
+                    {% for tag in tags %}
+                    {% if tag != "post" and tag != "posts" %}
+                    <a href="/tags/{{ tag | slugify }}/" class="latest-post__tag">{{ tag }}</a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </header>
         </div>
-        {% if tags %}
-        <ul class="post-tags">
-            {% for tag in tags %}
-            {% if tag != "post" and tag != "posts" %}
-            <li><a href="/tags/{{ tag | slugify }}/" class="tag">{{ tag }}</a></li>
+
+        <hr class="campfire">
+
+        <div class="post-body content">
+            {% if body %}
+            {{ body | markdownify | safe }}
+            {% else %}
+            {{ content | safe }}
             {% endif %}
-            {% endfor %}
-        </ul>
-        {% endif %}
-    </header>
-
-    <div class="post-content">
-        {% if body %}
-        {{ body | markdownify | safe }}
-
-        {% else %}
-        {{ content | safe }}
-
-        <!-- begin wwww.htmlcommentbox.com -->
-        {% endif %}
-
-        <div id="HCB_comment_box"><a href="http://www.htmlcommentbox.com">HTML Comment Box</a> is loading comments...
         </div>
-        <link rel="stylesheet" type="text/css"
-            href="https://www.htmlcommentbox.com/static/skins/bootstrap/twitter-bootstrap.css?v=0" />
-        <script type="text/javascript" id="hcb"> /*<!--*/ if (!window.hcb_user) { hcb_user = {}; } (function () { var s = document.createElement("script"), l = hcb_user.PAGE || ("" + window.location).replace(/'/g, "%27"), h = "https://www.htmlcommentbox.com"; s.setAttribute("type", "text/javascript"); s.setAttribute("src", h + "/jread?page=" + encodeURIComponent(l).replace("+", "%2B") + "&mod=%241%24wq1rdBcg%24H73KCO5k96lUuEJwLIPeV." + "&opts=16798&num=10&ts=1780577409751"); if (typeof s != "undefined") document.getElementsByTagName("head")[0].appendChild(s); })();
-            hcb_user = {
-                comments_header: "Share your thoughts"
-            }
-        </script>
-        <!-- end www.htmlcommentbox.com -->
-    </div>
 
-    <div class="post-footer">
-        <a href="/" class="back-link">← Back to the fire</a>
-    </div>
-</article>
+        <section class="post-comments">
+            <hr class="post-divider">
+            <div id="HCB_comment_box"><a href="http://www.htmlcommentbox.com">HTML Comment Box</a> is loading comments...
+            </div>
+            <link rel="stylesheet" type="text/css"
+                href="https://www.htmlcommentbox.com/static/skins/bootstrap/twitter-bootstrap.css?v=0" />
+            <script type="text/javascript" id="hcb"> /*<!--*/
+                if (!window.hcb_user) { window.hcb_user = {}; }
+                window.hcb_user.comments_header = "Share your thoughts";
+                (function () { var s = document.createElement("script"), l = hcb_user.PAGE || ("" + window.location).replace(/'/g, "%27"), h = "https://www.htmlcommentbox.com"; s.setAttribute("type", "text/javascript"); s.setAttribute("src", h + "/jread?page=" + encodeURIComponent(l).replace("+", "%2B") + "&mod=%241%24wq1rdBcg%24H73KCO5k96lUuEJwLIPeV." + "&opts=16798&num=10&ts=1780577409751"); if (typeof s != "undefined") document.getElementsByTagName("head")[0].appendChild(s); })();
+            </script>
+        </section>
+
+        <footer class="post-footer has-text-centered">
+            <a href="/" class="explore-link"><span aria-hidden="true">←</span> Back to the fire</a>
+        </footer>
+    </article>
+</div>

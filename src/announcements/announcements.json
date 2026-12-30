@@ -2,5 +2,5 @@
   "tags": [
     "announcements"
   ],
-  "permalink": false
+  "layout": "announcement.njk"
 }
