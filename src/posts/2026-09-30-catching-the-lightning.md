@@ -38,7 +38,7 @@ editor_notes: >-
   `(Mythological dissonance, Olympus Mons is a volcano from Mars. To keep the Greek Myth thematic, use Mount Olympus. It might cause confusion for readers who know the difference.`\
 
   `Also, “ceaseless” is an adjective; you need an adverb, consider using "ceaselessly".)`
-image: ""
+image: /images/catching-lightning.jpg
 ---
 A stroke of luck opened before me.\
 It seemed I had qualified for it unknowingly...
