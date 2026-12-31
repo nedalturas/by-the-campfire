@@ -4,7 +4,7 @@ category: Contribution Flow
 description: You can add a cover image to any story using the Cover Image field
   in the editor. If you leave this field blank, the site will automatically
   display the default illustrated campfire cover.
-order: 3
+order: 2
 ---
 #### For a New Post
 
