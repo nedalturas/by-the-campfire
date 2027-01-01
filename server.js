@@ -157,5 +157,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`By the Campfire listening on http://${HOST}:${PORT}`);
+  console.log(`By the Campfire listening on http://localhost:${PORT}`);
 });
