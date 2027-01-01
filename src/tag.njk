@@ -10,6 +10,7 @@ pagination:
     - posts
     - tagList
     - docs
+    - announcements
   addAllPagesToCollections: true
 layout: base.njk
 eleventyComputed:
@@ -17,27 +18,44 @@ eleventyComputed:
   permalink: /tags/{{ tag | slugify }}/
 ---
 
+{% set postslist = collections[ tag ] %}
+<div class="columns is-centered">
+    <div class="column is-10-tablet is-8-desktop tag-archive">
+        <header class="tag-archive__header has-text-centered">
+            <p class="tag-archive__eyebrow"><a href="/tags/">All Tags</a></p>
+            <h1 class="tag-archive__title">{{ tag }}</h1>
+            <p class="tag-archive__subtitle">
+                {{ postslist.length }} {% if postslist.length == 1 %}story{% else %}stories{% endif %} around the fire
+            </p>
+        </header>
 
-<div class="tag-archive">
-    <!--<h1 class="page-title">Stories lit by the "{{ tag }}" fire</h1>-->
+        <hr class="campfire">
 
-    <div class="post-list">
-        {% set postslist = collections[ tag ] %}
-        {% for post in postslist | reverse %}
-        <article class="post-card">
-            <a href="{{ post.url }}" class="post-card-link">
-                <h2 class="post-card-title">{{ post.data.title }}</h2>
-                <div class="post-card-meta">
-                    <span class="post-card-author">{{ post.data.author }}</span>
-                    <span class="post-card-date">{{ post.date | postDate }}</span>
-                </div>
+        <div class="tag-post-list">
+            {% for post in postslist | reverse %}
+            <article class="tag-post">
+                <p class="tag-post__meta">
+                    <time datetime="{{ post.date.toISOString() }}">{{ post.date | postDate }}</time>
+                    {% if post.data.author %}
+                    <span class="tag-post__sep" aria-hidden="true">|</span>By <strong class="tag-post__author">{{ post.data.author }}</strong>
+                    {% endif %}
+                </p>
+
+                <h2 class="tag-post__heading">
+                    <a href="{{ post.url }}" class="tag-post__title">{{ post.data.title }}</a>
+                </h2>
+
                 {% if post.data.description %}
-                <p class="post-card-desc">{{ post.data.description }}</p>
+                <p class="tag-post__description">{{ post.data.description }}</p>
                 {% endif %}
-            </a>
-        </article>
-        {% endfor %}
-    </div>
+            </article>
+            {% else %}
+            <p class="tags-empty has-text-centered">No stories are tagged with "{{ tag }}" yet.</p>
+            {% endfor %}
+        </div>
 
-    <p><a href="/tags/" class="back-link">Explore all tags</a></p>
+        <footer class="tag-archive__footer has-text-centered">
+            <a href="/tags/" class="post-back-link"><span aria-hidden="true">&larr;</span>&nbsp;Explore all tags</a>
+        </footer>
+    </div>
 </div>

@@ -3,11 +3,21 @@ layout: base.njk
 title: All Tags
 ---
 
-<div class="tags-page">
-    <h1 class="page-title">Explore by Tag</h1>
-    <div class="tags-cloud">
-        {% for tag in collections.tagList %}
-            <a href="/tags/{{ tag | slugify }}/" class="tag tag-large">{{ tag }}</a>
-        {% endfor %}
+<div class="columns is-centered">
+    <div class="column is-10-tablet is-9-desktop tags-page">
+        <header class="tags-header has-text-centered">
+            <h1 class="tags-header__title">Explore by Tag</h1>
+            <p class="tags-header__subtitle">Browse stories, poems, and reflections by theme.</p>
+        </header>
+
+        <hr class="campfire">
+
+        <div class="tags-cloud" aria-label="All tags">
+            {% for tag in collections.tagList %}
+                <a href="/tags/{{ tag | slugify }}/" class="tags-cloud__link">{{ tag }}</a>
+            {% else %}
+                <p class="tags-empty">No tags have been added yet.</p>
+            {% endfor %}
+        </div>
     </div>
 </div>
