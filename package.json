@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "npm run build && node server.js",
-    "start": "node server.js",
+    "start": "eleventy --serve",
     "build": "eleventy",
     "debug": "cross-env DEBUG=Eleventy:Benchmark*,Eleventy:Template* npx @11ty/eleventy --dryrun --quiet 2> debug.log",
     "test": "node --test test.js"
