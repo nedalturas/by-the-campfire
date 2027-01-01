@@ -100,15 +100,15 @@ layout: base.njk
   </aside>
 
   <!-- Article Content -->
-  <main class="docs-article-container">
+  <div class="docs-article-container">
     <article class="doc-article">
       <header class="doc-header">
         {% if category %}
-          <div class="doc-breadcrumbs">
+          <p class="doc-breadcrumbs">
             <span>Docs</span>
-            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-separator" aria-hidden="true">/</span>
             <span class="doc-category-badge">{{ category }}</span>
-          </div>
+          </p>
         {% endif %}
         <h1 class="doc-title">{{ title }}</h1>
         {% if description %}
@@ -116,15 +116,15 @@ layout: base.njk
         {% endif %}
       </header>
 
-      <div class="doc-content">
+      <div class="doc-content post-body">
         {{ content | safe }}
       </div>
 
       <footer class="doc-footer">
-        <a href="/" class="back-to-docs-link">← Back to the fire</a>
+        <a href="/" class="explore-link"><span aria-hidden="true">←</span> Back to the fire</a>
       </footer>
     </article>
-  </main>
+  </div>
 </div>
 
 <!-- Drawer Controller Script -->
@@ -139,12 +139,16 @@ layout: base.njk
     function openDrawer() {
       drawer.classList.add('is-open');
       overlay.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
 
     function closeDrawer() {
       drawer.classList.remove('is-open');
       overlay.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
 

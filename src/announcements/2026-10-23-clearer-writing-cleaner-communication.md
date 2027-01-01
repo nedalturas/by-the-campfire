@@ -1,7 +1,7 @@
 ---
 title: Clearer Writing, Cleaner Communication
 date: 2026-10-23T23:12:00.000+08:00
-badge: New Feature
+badge: Maintenance
 is_banner: true
 banner_text: Introducing our Proofreading feature and centralized Announcement Boards!
 link_text: Read announcement

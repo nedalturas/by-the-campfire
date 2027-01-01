@@ -40,39 +40,36 @@
     {% set bannerStyle = b.style | default("default") %}
 
     <aside
-      class="site-banner site-banner--{{ bannerStyle }}"
+      class="notification site-banner site-banner--{{ bannerStyle }}"
       id="{{ bannerElId }}"
       data-banner-id="{{ b.id | default('announcement') }}"
       role="region"
       aria-label="Site announcement"
     >
-      <div class="site-banner__container container">
-        <div class="site-banner__content">
-          {% if b.badge %}
-            <span class="site-banner__badge">{{ b.badge }}</span>
-          {% endif %}
-          <span class="site-banner__message">{{ b.message }}</span>
-          {% if b.link_url %}
-            <a href="{{ b.link_url }}" class="site-banner__link">
-              {{ b.link_text | default("Learn more →") }}
-            </a>
+      <div class="container is-max-widescreen">
+        <div class="site-banner__container">
+          <div class="site-banner__content">
+            {% if b.badge %}
+              <span class="tag site-banner__badge">{{ b.badge }}</span>
+            {% endif %}
+            <span class="site-banner__message">{{ b.message }}</span>
+            {% if b.link_url %}
+              <a href="{{ b.link_url }}" class="site-banner__link">
+                {{ b.link_text | default("Learn more") }}
+              </a>
+            {% endif %}
+          </div>
+
+          {% if b.dismissable != false %}
+            <button
+              type="button"
+              class="delete "
+              aria-label="Dismiss banner"
+              title="Dismiss announcement"
+              onclick="dismissCampfireBanner('{{ bannerElId }}', '{{ storageKey }}')"
+            ></button>
           {% endif %}
         </div>
-
-        {% if b.dismissable != false %}
-          <button
-            type="button"
-            class="site-banner__close"
-            aria-label="Dismiss banner"
-            title="Dismiss announcement"
-            onclick="dismissCampfireBanner('{{ bannerElId }}', '{{ storageKey }}')"
-          >
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        {% endif %}
       </div>
 
       {% if b.dismissable != false %}
@@ -91,6 +88,7 @@
         </script>
       {% endif %}
     </aside>
+
   {% endif %}
 {% endmacro %}
 

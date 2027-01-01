@@ -6,4 +6,8 @@ notes.md
 quote-gen-doc.md
 workflow.md
 .agents
+<<<<<<< HEAD
 AGENTS.md
+=======
+debug.log
+>>>>>>> 4f0d66dd909195f51f404db4eddd1b95f0e9f69f
