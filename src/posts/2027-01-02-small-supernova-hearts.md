@@ -4,8 +4,8 @@ date: 2027-01-02T17:19:00.000+04:00
 author: The Unsent Letter
 last_editor: The Unsent Letter
 last_editor_role: writer
-description: The world is but a cold, labyrinthine stage where each soul builds
-  a fragile fortress of solitude; yet, when I look upon the universe folded into
+description: The world is cold, labyrinthine stage where each soul builds a
+  fragile fortress of solitude; yet, when I look upon the universe folded into
   you, I realize that Myself and 'I' have finally found a home that transcends
   the ruins.
 tags:
