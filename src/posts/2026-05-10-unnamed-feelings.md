@@ -2,6 +2,8 @@
 title: Unnamed Feelings
 date: 2026-05-10T14:23:00.000+04:00
 author: The Unsent Letter
+last_editor: The Unsent Letter
+last_editor_role: writer
 description: Before the case, there was the man. Before the man, there was the
   wound. This is the part that happened first, the slow erosion of feeling, the
   bureaucracy of a heart that stopped processing petitions. Read this one before
@@ -11,6 +13,7 @@ tags:
   - Confused
   - Unnamed
   - Tired
+image: /images/untitled.png
 ---
 
 
