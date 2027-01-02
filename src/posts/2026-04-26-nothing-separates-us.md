@@ -2,11 +2,14 @@
 title: Nothing Separates Us
 date: 2026-04-26T22:32:00.000+04:00
 author: The Unsent Letter
+last_editor: The Unsent Letter
+last_editor_role: writer
 description: We are all standing on our finish line.
 tags:
   - Bleak
   - GoodvsEvil
   - HumanNature
+image: /images/nsu.png
 ---
 
 
