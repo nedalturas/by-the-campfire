@@ -2,6 +2,8 @@
 title: Facade
 date: 2026-05-15T22:01:00.000+04:00
 author: The Unsent Letter
+last_editor: The Unsent Letter
+last_editor_role: writer
 description: A brief clinical look at the social theater we perform every day
   out of a terrifying fear of becoming unnecessary. It is a haunting diagnostic
   of what happens when the performance ends, the lights go out, and the mask
@@ -10,6 +12,7 @@ tags:
   - HumanNature
   - Work
   - Transaction
+image: /images/facade.jpg
 ---
 
 
